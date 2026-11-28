@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.example.locallore.ui.theme.ForestGreen
 
 
-class MainActivity : ComponentActivity() {
+class StoryDetailsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -181,24 +181,7 @@ fun StoryDetails() {
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
             ) {
-                Text(
-                    text = "Bhaktapur Durbar Square is a fascinating UNESCO World Heritage site known for its rich history, intricate wood carvings, and majestic temples.",
-                    modifier = Modifier.padding(top = 8.dp),
-                    fontSize = 16.sp,
-                    color = Color.DarkGray
-                )
-                Text(
-                    text = "As the former royal palace complex of the Kingdom of Bhaktapur, it sits at an altitude of 1,401 meters and is renowned for housing some of the finest examples of medieval architecture and artwork in Nepal.",
-                    modifier = Modifier.padding(top = 8.dp),
-                    fontSize = 16.sp,
-                    color = Color.DarkGray
-                )
-                Text(
-                    text = "Visitors can explore the famous 55-Window Palace, the Nyatapola Temple (Nepal's tallest pagoda temple), Bhairav Nath Temple, and numerous bustling courtyards filled with local artisans, potters, and traditional eateries serving the famous Juju Dhau (king curd).",
-                    modifier = Modifier.padding(top = 8.dp),
-                    fontSize = 16.sp,
-                    color = Color.DarkGray
-                )
+
                 Text(
                     text = "Whether you are a history enthusiast, a photography lover, or a cultural explorer, Bhaktapur offers an unforgettable journey back in time to the golden era of Nepalese art and craftsmanship.",
                     modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
