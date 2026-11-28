@@ -11,3 +11,5 @@ val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 
 val ForestGreen = Color(0xFF1F4D3A)
+
+val WarmBeige = Color(0xFFE3E0D6)
