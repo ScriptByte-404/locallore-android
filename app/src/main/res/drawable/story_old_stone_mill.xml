@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- Background -->
+    <path
+        android:fillColor="#8B7355"
+        android:pathData="M0,0h80v80H0z" />
+    <!-- Simple mill representation -->
+    <path
+        android:fillColor="#6B5B45"
+        android:pathData="M25,30h30v35h-30z" />
+    <path
+        android:fillColor="#A0926D"
+        android:pathData="M20,30l20,-15l20,15z" />
+    <!-- Water -->
+    <path
+        android:fillColor="#5B8A72"
+        android:pathData="M0,65h80v15H0z" />
+</vector>
