@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- Background -->
+    <path
+        android:fillColor="#9B6B4A"
+        android:pathData="M0,0h80v80H0z" />
+    <!-- Building arch -->
+    <path
+        android:fillColor="#7A5235"
+        android:pathData="M15,20h50v45h-50z" />
+    <path
+        android:fillColor="#C4956A"
+        android:pathData="M25,45a15,20 0,0 1,30 0v20h-30z" />
+    <!-- Tower -->
+    <path
+        android:fillColor="#6B4530"
+        android:pathData="M32,10h16v30h-16z" />
+    <!-- Sky -->
+    <path
+        android:fillColor="#87CEEB"
+        android:pathData="M0,0h80v20H0z"
+        android:fillAlpha="0.3" />
+</vector>
