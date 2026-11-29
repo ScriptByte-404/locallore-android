@@ -38,6 +38,7 @@
         </activity>
 
         <activity
+<<<<<<< HEAD
             android:name=".view.MainActivity"
             android:exported="false"
             android:label="@string/app_name"
@@ -80,6 +81,13 @@
             android:theme="@style/Theme.LocalLOre"
             android:windowSoftInputMode="adjustResize" />
 
+=======
+            android:name="view.SubmitStoryActivity"
+            android:exported="true"
+            android:label="Submit Story"
+            android:theme="@style/Theme.Locallore"
+            android:windowSoftInputMode="adjustResize" />
+>>>>>>> 3daf3af (SubmitStory)
     </application>
 
 </manifest>
