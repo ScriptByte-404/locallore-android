@@ -1,0 +1,120 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="140dp"
+    android:viewportWidth="160"
+    android:viewportHeight="140">
+
+    <!-- Open book – left page -->
+    <path
+        android:pathData="M30,95 C30,85 40,75 80,75 L80,110 C40,110 30,105 30,95Z"
+        android:fillColor="#E8DFD3"/>
+    <!-- Open book – right page -->
+    <path
+        android:pathData="M130,95 C130,85 120,75 80,75 L80,110 C120,110 130,105 130,95Z"
+        android:fillColor="#D9CEBF"/>
+    <!-- Book spine line -->
+    <path
+        android:pathData="M80,75 L80,110"
+        android:strokeColor="#C4B8A8"
+        android:strokeWidth="1.5"/>
+    <!-- Page lines left -->
+    <path
+        android:pathData="M45,88 L72,88"
+        android:strokeColor="#C4B8A8"
+        android:strokeWidth="1"/>
+    <path
+        android:pathData="M45,93 L72,93"
+        android:strokeColor="#C4B8A8"
+        android:strokeWidth="1"/>
+    <path
+        android:pathData="M45,98 L65,98"
+        android:strokeColor="#C4B8A8"
+        android:strokeWidth="1"/>
+    <!-- Page lines right -->
+    <path
+        android:pathData="M88,88 L115,88"
+        android:strokeColor="#C4B8A8"
+        android:strokeWidth="1"/>
+    <path
+        android:pathData="M88,93 L115,93"
+        android:strokeColor="#C4B8A8"
+        android:strokeWidth="1"/>
+    <path
+        android:pathData="M88,98 L105,98"
+        android:strokeColor="#C4B8A8"
+        android:strokeWidth="1"/>
+
+    <!-- Main stem growing from book -->
+    <path
+        android:pathData="M80,75 C80,55 80,40 80,30"
+        android:strokeColor="#4A7C59"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000"/>
+
+    <!-- Left branch -->
+    <path
+        android:pathData="M80,60 C72,52 60,50 55,55"
+        android:strokeColor="#4A7C59"
+        android:strokeWidth="2"
+        android:fillColor="#00000000"/>
+    <!-- Left leaf -->
+    <path
+        android:pathData="M55,55 C50,45 55,38 65,42 C60,48 55,55 55,55Z"
+        android:fillColor="#6B9E78"/>
+
+    <!-- Right branch -->
+    <path
+        android:pathData="M80,52 C88,44 98,42 103,47"
+        android:strokeColor="#4A7C59"
+        android:strokeWidth="2"
+        android:fillColor="#00000000"/>
+    <!-- Right leaf -->
+    <path
+        android:pathData="M103,47 C108,37 103,30 93,34 C98,40 103,47 103,47Z"
+        android:fillColor="#4A7C59"/>
+
+    <!-- Top leaf cluster left -->
+    <path
+        android:pathData="M80,30 C72,22 65,22 68,30 C72,26 76,28 80,30Z"
+        android:fillColor="#6B9E78"/>
+    <!-- Top leaf cluster right -->
+    <path
+        android:pathData="M80,30 C88,22 95,22 92,30 C88,26 84,28 80,30Z"
+        android:fillColor="#4A7C59"/>
+    <!-- Small top sprout -->
+    <path
+        android:pathData="M80,30 C80,24 78,18 80,14"
+        android:strokeColor="#4A7C59"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000"/>
+    <path
+        android:pathData="M80,14 C76,10 78,6 82,10 C80,12 80,14 80,14Z"
+        android:fillColor="#6B9E78"/>
+
+    <!-- Small decorative dots / sparkles -->
+    <path
+        android:pathData="M60,30 m-1.5,0 a1.5,1.5 0 1,1 3,0 a1.5,1.5 0 1,1 -3,0"
+        android:fillColor="#E8913A"/>
+    <path
+        android:pathData="M100,25 m-1.5,0 a1.5,1.5 0 1,1 3,0 a1.5,1.5 0 1,1 -3,0"
+        android:fillColor="#E8913A"/>
+    <path
+        android:pathData="M72,15 m-1,0 a1,1 0 1,1 2,0 a1,1 0 1,1 -2,0"
+        android:fillColor="#E8913A"/>
+    <path
+        android:pathData="M92,18 m-1,0 a1,1 0 1,1 2,0 a1,1 0 1,1 -2,0"
+        android:fillColor="#E8913A"/>
+
+    <!-- Green checkmark circle -->
+    <path
+        android:pathData="M105,68 m-14,0 a14,14 0 1,1 28,0 a14,14 0 1,1 -28,0"
+        android:fillColor="#2E5339"/>
+    <!-- White checkmark -->
+    <path
+        android:pathData="M98,68 L103,73 L112,63"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"/>
+</vector>
