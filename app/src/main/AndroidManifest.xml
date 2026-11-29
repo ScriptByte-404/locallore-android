@@ -19,10 +19,14 @@
 
         <activity
 <<<<<<< HEAD
+<<<<<<< HEAD
             android:name=".view.LoginActivity"
 =======
             android:name="View.MainActivity"
 >>>>>>> a9260f8 (Saved Stories)
+=======
+            android:name="view.MainActivity"
+>>>>>>> 648e97d (SavedEmpty)
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.LocalLOre"
