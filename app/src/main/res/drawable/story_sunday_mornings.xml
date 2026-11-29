@@ -1,0 +1,54 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- Sky -->
+    <path
+        android:fillColor="#87CEAB"
+        android:pathData="M0,0h80v45H0z" />
+    <!-- Ground / market -->
+    <path
+        android:fillColor="#C4A36E"
+        android:pathData="M0,45h80v35H0z" />
+    <!-- Building left -->
+    <path
+        android:fillColor="#8B6F47"
+        android:pathData="M5,20h18v45H5z" />
+    <!-- Building center (tower) -->
+    <path
+        android:fillColor="#6B5B3E"
+        android:pathData="M28,10h24v55H28z" />
+    <!-- Tower top -->
+    <path
+        android:fillColor="#4A7C59"
+        android:pathData="M32,5l8,-5l8,5v5H32z" />
+    <!-- Building right -->
+    <path
+        android:fillColor="#8B6F47"
+        android:pathData="M57,20h18v45H57z" />
+    <!-- Windows -->
+    <path
+        android:fillColor="#F5E6C8"
+        android:pathData="M33,18h5v6h-5z" />
+    <path
+        android:fillColor="#F5E6C8"
+        android:pathData="M42,18h5v6h-5z" />
+    <path
+        android:fillColor="#F5E6C8"
+        android:pathData="M33,30h5v6h-5z" />
+    <path
+        android:fillColor="#F5E6C8"
+        android:pathData="M42,30h5v6h-5z" />
+    <!-- Archway -->
+    <path
+        android:fillColor="#3D2E1A"
+        android:pathData="M35,50 a5,7 0 0,1 10,0 v15 h-10 z" />
+    <!-- Trees -->
+    <path
+        android:fillColor="#4A7C59"
+        android:pathData="M10,15 m-5,0 a5,7 0 1,1 10,0 a5,7 0 1,1 -10,0" />
+    <path
+        android:fillColor="#4A7C59"
+        android:pathData="M70,15 m-5,0 a5,7 0 1,1 10,0 a5,7 0 1,1 -10,0" />
+</vector>

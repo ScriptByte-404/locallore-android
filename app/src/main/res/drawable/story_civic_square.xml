@@ -1,0 +1,51 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- Sky -->
+    <path
+        android:fillColor="#A8D5BA"
+        android:pathData="M0,0h80v40H0z" />
+    <!-- Ground -->
+    <path
+        android:fillColor="#C4B896"
+        android:pathData="M0,40h80v40H0z" />
+    <!-- Main building -->
+    <path
+        android:fillColor="#9C7B4F"
+        android:pathData="M10,18h60v47H10z" />
+    <!-- Clock tower -->
+    <path
+        android:fillColor="#7A5C35"
+        android:pathData="M30,5h20v60H30z" />
+    <!-- Tower dome -->
+    <path
+        android:fillColor="#4A7C59"
+        android:pathData="M32,5 Q40,-2 48,5 z" />
+    <!-- Windows row 1 -->
+    <path
+        android:fillColor="#F5E6C8"
+        android:pathData="M15,25h8v8h-8z" />
+    <path
+        android:fillColor="#F5E6C8"
+        android:pathData="M57,25h8v8h-8z" />
+    <!-- Tower windows -->
+    <path
+        android:fillColor="#F5E6C8"
+        android:pathData="M36,12h8v6h-8z" />
+    <path
+        android:fillColor="#F5E6C8"
+        android:pathData="M36,25h8v6h-8z" />
+    <!-- Main entrance arch -->
+    <path
+        android:fillColor="#3D2E1A"
+        android:pathData="M34,48 a6,10 0 0,1 12,0 v17 h-12 z" />
+    <!-- Side arches -->
+    <path
+        android:fillColor="#5A4530"
+        android:pathData="M15,45 a4,6 0 0,1 8,0 v20 h-8 z" />
+    <path
+        android:fillColor="#5A4530"
+        android:pathData="M57,45 a4,6 0 0,1 8,0 v20 h-8 z" />
+</vector>

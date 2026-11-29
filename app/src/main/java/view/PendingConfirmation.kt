@@ -1,12 +1,12 @@
 package view
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
@@ -70,6 +71,8 @@ class PendingConfirmationActivity : ComponentActivity() {
 // ── Main screen composable ─────────────────────────────────────────────────
 @Composable
 fun PendingConfirmationScreen() {
+    val context = LocalContext.current
+
     Scaffold(
         containerColor = ScreenBackground
     ) { innerPadding ->
@@ -160,7 +163,11 @@ fun PendingConfirmationScreen() {
 
             // ── "View my submissions" button ──
             Button(
-                onClick = { },
+                onClick = {
+                    context.startActivity(
+                        Intent(context, MySubmissionsActivity::class.java)
+                    )
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),

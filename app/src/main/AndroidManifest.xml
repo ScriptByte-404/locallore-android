@@ -30,6 +30,18 @@
             android:label="Submit Story"
             android:theme="@style/Theme.Locallore"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="view.PendingConfirmationActivity"
+            android:exported="false"
+            android:label="Pending Confirmation"
+            android:theme="@style/Theme.Locallore" />
+
+        <activity
+            android:name="view.MySubmissionsActivity"
+            android:exported="false"
+            android:label="My Submissions"
+            android:theme="@style/Theme.Locallore" />
     </application>
 
 </manifest>
