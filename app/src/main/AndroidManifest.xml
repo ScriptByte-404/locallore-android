@@ -23,6 +23,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name="view.SubmitStoryActivity"
+            android:exported="true"
+            android:label="Submit Story"
+            android:theme="@style/Theme.Locallore"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
