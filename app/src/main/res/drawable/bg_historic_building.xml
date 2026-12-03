@@ -1,0 +1,153 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="400dp"
+    android:height="350dp"
+    android:viewportWidth="400"
+    android:viewportHeight="350">
+
+    <!-- Sky Base -->
+    <path
+        android:pathData="M0,0 h400 v350 h-400 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="200"
+                android:startY="0"
+                android:endX="200"
+                android:endY="350"
+                android:type="linear">
+                <item android:color="#FF5C6652" android:offset="0.0"/>
+                <item android:color="#FF384838" android:offset="0.5"/>
+                <item android:color="#FF202D22" android:offset="1.0"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Side Trees Silhouette Left -->
+    <path
+        android:fillColor="#243326"
+        android:pathData="M-30,350 C -10,210 20,140 65,190 C 85,160 115,190 130,350 Z" />
+    <path
+        android:fillColor="#1C291F"
+        android:pathData="M-40,350 C -20,230 10,170 50,220 C 70,180 100,210 115,350 Z" />
+
+    <!-- Side Trees Silhouette Right -->
+    <path
+        android:fillColor="#243326"
+        android:pathData="M270,350 C 285,190 315,160 335,190 C 380,140 410,210 430,350 Z" />
+    <path
+        android:fillColor="#1C291F"
+        android:pathData="M285,350 C 300,210 330,180 350,220 C 390,170 420,230 440,350 Z" />
+
+    <!-- Distant Building Base -->
+    <path
+        android:fillColor="#524436"
+        android:pathData="M70,120 h260 v230 h-260 z" />
+
+    <!-- Roof & Gables Left/Right -->
+    <path
+        android:fillColor="#3D3227"
+        android:pathData="M70,120 L130,80 L190,120 Z" />
+    <path
+        android:fillColor="#3D3227"
+        android:pathData="M210,120 L270,80 L330,120 Z" />
+
+    <!-- Central Clock Tower Structure -->
+    <path
+        android:fillColor="#615140"
+        android:pathData="M160,50 h80 v270 h-80 z" />
+    <path
+        android:fillColor="#4D3F31"
+        android:pathData="M160,50 h40 v270 h-40 z" />
+
+    <!-- Clock Tower Steeple / Spire Top -->
+    <path
+        android:fillColor="#2D3A2F"
+        android:pathData="M200,2 L170,50 h60 Z" />
+    <path
+        android:fillColor="#202A22"
+        android:pathData="M200,2 L170,50 h30 Z" />
+
+    <!-- Small Finial Spire -->
+    <path
+        android:fillColor="#9E8D70"
+        android:pathData="M199,0 h2 v8 h-2 z" />
+
+    <!-- Clock Window Base Surround -->
+    <path
+        android:fillColor="#3B2F25"
+        android:pathData="M175,65 h50 v50 h-50 z" />
+    <!-- Clock Face Outer Ring -->
+    <path
+        android:fillColor="#CFC0A0"
+        android:pathData="M200,90 m-20,0 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0" />
+    <!-- Clock Face Inner Dial -->
+    <path
+        android:fillColor="#2E231B"
+        android:pathData="M200,90 m-16,0 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0" />
+    <!-- Clock Hands (Showing ~9:41 or aesthetic angle) -->
+    <path
+        android:strokeColor="#CFC0A0"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M200,90 L200,80 M200,90 L191,85" />
+
+    <!-- Tower Arch Windows Middle Level -->
+    <path
+        android:fillColor="#211812"
+        android:pathData="M172,130 v30 a8,8 0 0,0 16,0 v-30 z" />
+    <path
+        android:fillColor="#211812"
+        android:pathData="M212,130 v30 a8,8 0 0,0 16,0 v-30 z" />
+
+    <!-- Tower Arch Windows Lower Level -->
+    <path
+        android:fillColor="#211812"
+        android:pathData="M172,185 v35 a8,8 0 0,0 16,0 v-35 z" />
+    <path
+        android:fillColor="#211812"
+        android:pathData="M212,185 v35 a8,8 0 0,0 16,0 v-35 z" />
+
+    <!-- Wing Windows Array -->
+    <path
+        android:fillColor="#281F17"
+        android:pathData="M85,140 h15 v25 h-15 z M110,140 h15 v25 h-15 z M135,140 h15 v25 h-15 z" />
+    <path
+        android:fillColor="#281F17"
+        android:pathData="M250,140 h15 v25 h-15 z M275,140 h15 v25 h-15 z M300,140 h15 v25 h-15 z" />
+
+    <path
+        android:fillColor="#281F17"
+        android:pathData="M85,180 h15 v25 h-15 z M110,180 h15 v25 h-15 z M135,180 h15 v25 h-15 z" />
+    <path
+        android:fillColor="#281F17"
+        android:pathData="M250,180 h15 v25 h-15 z M275,180 h15 v25 h-15 z M300,180 h15 v25 h-15 z" />
+
+    <!-- Main Central Arch Portico Entrance -->
+    <path
+        android:fillColor="#1F1711"
+        android:pathData="M175,350 v-50 a25,25 0 0,1 50,0 v50 z" />
+
+    <!-- Warm Windows Inner Light Glow -->
+    <path
+        android:fillColor="#E3A857"
+        android:fillAlpha="0.35"
+        android:pathData="M174,135 h12 v20 h-12 z M214,135 h12 v20 h-12 z M111,142 h13 v20 h-13 z M276,142 h13 v20 h-13 z" />
+
+    <!-- Deep Warm Dusk Tint & Vignette Gradient Overlay -->
+    <path
+        android:pathData="M0,0 h400 v350 h-400 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="200"
+                android:startY="0"
+                android:endX="200"
+                android:endY="350"
+                android:type="linear">
+                <item android:color="#BF152E23" android:offset="0.0"/>
+                <item android:color="#8C1C3A2E" android:offset="0.45"/>
+                <item android:color="#F20D231B" android:offset="1.0"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+</vector>
