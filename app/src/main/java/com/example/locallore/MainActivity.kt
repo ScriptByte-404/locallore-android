@@ -10,6 +10,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.example.locallore.ui.theme.LocalLOreTheme
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,7 +25,17 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = Color.White
                 ) {
-                    LoginScreen()
+                    var isAdminLogin by remember { mutableStateOf(false) }
+
+                    if (isAdminLogin) {
+                        AdminLoginScreen(
+                            onUseReaderAccountClick = { isAdminLogin = false }
+                        )
+                    } else {
+                        LoginScreen(
+                            onAdminClick = { isAdminLogin = true }
+                        )
+                    }
                 }
             }
         }
