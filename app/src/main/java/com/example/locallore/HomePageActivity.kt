@@ -10,6 +10,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -212,178 +213,206 @@ fun HomePage() {
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             // Card 1: Bhaktapur
-            Box(
-                modifier = Modifier
-                    .width(260.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Color.White)
+            Button(
+                onClick = { /*TODO*/ },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.White,
+                    contentColor = Color.Black
+                ),
+                shape = RoundedCornerShape(12.dp),
+                contentPadding = PaddingValues(0.dp),
+                modifier = Modifier.width(260.dp)
             ) {
-                Column(
+                Box(
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Image(
-                        painter = painterResource(R.drawable.bhaktapur),
-                        contentDescription = "Bhaktapur",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(150.dp)
-                    )
-
                     Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp)
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(
-                            "Bhaktapur Durbar Square",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(bottom = 6.dp)
-                        )
-
-                        Text("Bhaktapur Durbar Square is a popular tourist attraction Bhaktapur.")
-
-                        Row(
+                        Image(
+                            painter = painterResource(R.drawable.bhaktapur),
+                            contentDescription = "Bhaktapur",
+                            contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(top = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                                .height(150.dp)
+                        )
+
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            horizontalAlignment = Alignment.Start
                         ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.baseline_location_on_24),
-                                contentDescription = null
-                            )
                             Text(
-                                text = "Bhaktapur, Nepal",
-                                color = ForestGreen,
-                                fontSize = 14.sp,
-                                modifier = Modifier.padding(start = 4.dp)
+                                "Bhaktapur Durbar Square",
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(bottom = 6.dp),
+                                textAlign = TextAlign.Start
                             )
+
+                            Text(
+                                "Bhaktapur Durbar Square is a popular tourist attraction Bhaktapur.",
+                                textAlign = TextAlign.Start
+                            )
+
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.baseline_location_on_24),
+                                    contentDescription = null,
+                                    tint = ForestGreen
+                                )
+                                Text(
+                                    text = "Bhaktapur, Nepal",
+                                    color = ForestGreen,
+                                    fontSize = 14.sp,
+                                    modifier = Modifier.padding(start = 4.dp)
+                                )
+                            }
                         }
                     }
-                }
 
-                Text(
-                    text = "Places",
-                    color = ForestGreen,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .padding(12.dp)
-                        .background(
-                            color = ForestGreen.copy(alpha = 0.15f),
-                            shape = RoundedCornerShape(8.dp)
-                        )
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
-                )
-
-                IconButton(
-                    onClick = {
-                        saved1 = !saved1
-                    },
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(8.dp)
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(if (saved1) ForestGreen else Color.White)
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.baseline_bookmark_24),
-                        contentDescription = "Bookmark",
-                        tint = if (saved1) Color.White else Color.Black,
-                        modifier = Modifier.size(20.dp)
+                    Text(
+                        text = "Places",
+                        color = ForestGreen,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .padding(12.dp)
+                            .background(
+                                color = ForestGreen.copy(alpha = 0.15f),
+                                shape = RoundedCornerShape(8.dp)
+                            )
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
                     )
+
+                    IconButton(
+                        onClick = {
+                            saved1 = !saved1
+                        },
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(8.dp)
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(if (saved1) ForestGreen else Color.White)
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.baseline_bookmark_24),
+                            contentDescription = "Bookmark",
+                            tint = if (saved1) Color.White else Color.Black,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                 }
             }
 
             // Card 2: Patan Durbar Square
-            Box(
-                modifier = Modifier
-                    .width(260.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(Color.White)
+            Button(
+                onClick = { /*TODO*/ },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.White,
+                    contentColor = Color.Black
+                ),
+                shape = RoundedCornerShape(12.dp),
+                contentPadding = PaddingValues(0.dp),
+                modifier = Modifier.width(260.dp)
             ) {
-                Column(
+                Box(
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Image(
-                        painter = painterResource(R.drawable.bhaktapur),
-                        contentDescription = "Patan",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(150.dp)
-                    )
-
                     Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp)
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(
-                            "Patan Durbar Square",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(bottom = 6.dp)
-                        )
-
-                        Text("Patan Durbar Square is a popular tourist attraction in Patan, Nepal")
-
-                        Row(
+                        Image(
+                            painter = painterResource(R.drawable.bhaktapur),
+                            contentDescription = "Patan",
+                            contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(top = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                                .height(150.dp)
+                        )
+
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            horizontalAlignment = Alignment.Start
                         ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.baseline_location_on_24),
-                                contentDescription = null
-                            )
                             Text(
-                                text = "Patan, Nepal",
-                                color = ForestGreen,
-                                fontSize = 14.sp,
-                                modifier = Modifier.padding(start = 4.dp)
+                                "Patan Durbar Square",
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(bottom = 6.dp),
+                                textAlign = TextAlign.Start
                             )
+
+                            Text(
+                                "Patan Durbar Square is a popular tourist attraction in Patan, Nepal",
+                                textAlign = TextAlign.Start
+                            )
+
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.baseline_location_on_24),
+                                    contentDescription = null,
+                                    tint = ForestGreen
+                                )
+                                Text(
+                                    text = "Patan, Nepal",
+                                    color = ForestGreen,
+                                    fontSize = 14.sp,
+                                    modifier = Modifier.padding(start = 4.dp)
+                                )
+                            }
                         }
                     }
-                }
 
-                Text(
-                    text = "Places",
-                    color = ForestGreen,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .padding(12.dp)
-                        .background(
-                            color = ForestGreen.copy(alpha = 0.15f),
-                            shape = RoundedCornerShape(8.dp)
-                        )
-                        .padding(horizontal = 10.dp, vertical = 4.dp)
-                )
-
-                IconButton(
-                    onClick = {
-                        saved2 = !saved2
-                    },
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(8.dp)
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(if (saved2) ForestGreen else Color.White)
-                ) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.baseline_bookmark_24),
-                        contentDescription = "Bookmark",
-                        tint = if (saved2) Color.White else Color.Black,
-                        modifier = Modifier.size(20.dp)
+                    Text(
+                        text = "Places",
+                        color = ForestGreen,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .padding(12.dp)
+                            .background(
+                                color = ForestGreen.copy(alpha = 0.15f),
+                                shape = RoundedCornerShape(8.dp)
+                            )
+                            .padding(horizontal = 10.dp, vertical = 4.dp)
                     )
+
+                    IconButton(
+                        onClick = {
+                            saved2 = !saved2
+                        },
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(8.dp)
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(if (saved2) ForestGreen else Color.White)
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.baseline_bookmark_24),
+                            contentDescription = "Bookmark",
+                            tint = if (saved2) Color.White else Color.Black,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                 }
             }
         }
@@ -400,97 +429,129 @@ fun HomePage() {
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .verticalScroll(state = rememberScrollState())
+                .verticalScroll(rememberScrollState())
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(shape = RoundedCornerShape(16.dp))
-                    .background(color = Color.White),
-                verticalAlignment = Alignment.CenterVertically
+            // Latest Story 1
+            Button(
+                onClick = { /*TODO*/ },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.White,
+                    contentColor = Color.Black
+                ),
+                shape = RoundedCornerShape(16.dp),
+                contentPadding = PaddingValues(0.dp),
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Image(
-                    painterResource(id = R.drawable.bhaktapur),
-                    contentDescription = "none",
-                    modifier = Modifier
-                        .size(80.dp)
-                        .padding(vertical = 10.dp, horizontal = 10.dp)
-                        .clip(shape = RoundedCornerShape(10.dp)),
-                    contentScale = ContentScale.Crop
-                )
-                Column(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 10.dp),
-                    verticalArrangement = Arrangement.Center
+                        .padding(horizontal = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        "Bhaktapur Durbar Square",
-                        fontWeight = FontWeight.Bold
+                    Image(
+                        painterResource(id = R.drawable.bhaktapur),
+                        contentDescription = "none",
+                        modifier = Modifier
+                            .size(80.dp)
+                            .padding(vertical = 10.dp, horizontal = 10.dp)
+                            .clip(shape = RoundedCornerShape(10.dp)),
+                        contentScale = ContentScale.Crop
                     )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 10.dp),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.Start
+                    ) {
+                        Text(
+                            "Bhaktapur Durbar Square",
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Start
+                        )
 
-                    Text(
-                        "Bhaktapur, Nepal",
-                        fontWeight = FontWeight.Medium
-                    )
+                        Text(
+                            "Bhaktapur, Nepal",
+                            fontWeight = FontWeight.Medium,
+                            textAlign = TextAlign.Start
+                        )
 
-                    Text(
-                        "Places",
-                        color = ForestGreen,
-                        fontWeight = FontWeight.Medium
-                    )
+                        Text(
+                            "Places",
+                            color = ForestGreen,
+                            fontWeight = FontWeight.Medium,
+                            textAlign = TextAlign.Start
+                        )
 
-                    Text(
-                        "2 days ago",
-                        fontWeight = FontWeight.Medium
-                    )
+                        Text(
+                            "2 days ago",
+                            fontWeight = FontWeight.Medium,
+                            textAlign = TextAlign.Start
+                        )
+                    }
                 }
             }
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(shape = RoundedCornerShape(16.dp))
-                    .background(color = Color.White),
-                verticalAlignment = Alignment.CenterVertically
+            // Latest Story 2
+            Button(
+                onClick = { /*TODO*/ },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.White,
+                    contentColor = Color.Black
+                ),
+                shape = RoundedCornerShape(16.dp),
+                contentPadding = PaddingValues(0.dp),
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Image(
-                    painterResource(id = R.drawable.bhaktapur),
-                    contentDescription = "none",
-                    modifier = Modifier
-                        .size(80.dp)
-                        .padding(vertical = 10.dp, horizontal = 10.dp)
-                        .clip(shape = RoundedCornerShape(10.dp)),
-                    contentScale = ContentScale.Crop
-                )
-                Column(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 10.dp),
-                    verticalArrangement = Arrangement.Center
+                        .padding(horizontal = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        "Bhaktapur Durbar Square",
-                        fontWeight = FontWeight.Bold
+                    Image(
+                        painterResource(id = R.drawable.bhaktapur),
+                        contentDescription = "none",
+                        modifier = Modifier
+                            .size(80.dp)
+                            .padding(vertical = 10.dp, horizontal = 10.dp)
+                            .clip(shape = RoundedCornerShape(10.dp)),
+                        contentScale = ContentScale.Crop
                     )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 10.dp),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.Start
+                    ) {
+                        Text(
+                            "Bhaktapur Durbar Square",
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Start
+                        )
 
-                    Text(
-                        "Bhaktapur, Nepal",
-                        fontWeight = FontWeight.Medium
-                    )
+                        Text(
+                            "Bhaktapur, Nepal",
+                            fontWeight = FontWeight.Medium,
+                            textAlign = TextAlign.Start
+                        )
 
-                    Text(
-                        "Places",
-                        color = ForestGreen,
-                        fontWeight = FontWeight.Medium
-                    )
+                        Text(
+                            "Places",
+                            color = ForestGreen,
+                            fontWeight = FontWeight.Medium,
+                            textAlign = TextAlign.Start
+                        )
 
-                    Text(
-                        "2 days ago",
-                        fontWeight = FontWeight.Medium
-                    )
+                        Text(
+                            "2 days ago",
+                            fontWeight = FontWeight.Medium,
+                            textAlign = TextAlign.Start
+                        )
+                    }
                 }
             }
         }
@@ -508,7 +569,7 @@ fun HomePage() {
                 }
 
                 Text(text = "Home")
-                }
+            }
 
             Column(verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
                 IconButton(onClick = { /*TODO*/ }) {
@@ -534,7 +595,7 @@ fun HomePage() {
                 Text(text = "Saved")
             }
 
-            Column(verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                 IconButton(onClick = { /*TODO*/ }) {
                     Icon(
                         painter = painterResource(id = R.drawable.profile),
