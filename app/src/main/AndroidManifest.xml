@@ -23,6 +23,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".LocalLoreui"
+            android:exported="false"
+            android:label="@string/title_activity_local_loreui"
+            android:theme="@style/Theme.Locallore"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
