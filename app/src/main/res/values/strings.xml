@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">locallore</string>
+    <string name="title_activity_local_loreui">LocalLoreui</string>
 </resources>
