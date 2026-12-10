@@ -81,7 +81,7 @@ class SubmitStoryActivity : ComponentActivity() {
 
 // ── Main screen composable ─────────────────────────────────────────────────
 @Composable
-fun SubmitStoryScreen() {
+fun SubmitStoryScreen(onBackClick: () -> Unit = {}) {
     var storyTitle by remember { mutableStateOf("") }
     var storyBody by remember { mutableStateOf("") }
     var selectedCategoryIndex by remember { mutableIntStateOf(0) }
@@ -107,7 +107,7 @@ fun SubmitStoryScreen() {
                     .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = { }) {
+                IconButton(onClick = onBackClick) {
                     Icon(
                         imageVector = ImageVector.vectorResource(id = R.drawable.ic_arrow_back),
                         contentDescription = "Back",

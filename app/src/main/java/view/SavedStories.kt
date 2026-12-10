@@ -86,8 +86,7 @@ class SavedStoriesActivity : ComponentActivity() {
 // ── Main screen composable ─────────────────────────────────────────────────
 @Composable
 fun SavedStoriesScreen() {
-    // Sample data matching the design
-    val stories = listOf(
+    val sampleStories = listOf(
         SavedStory(
             imageRes = R.drawable.story_old_stone_mill,
             category = "PLACES",
@@ -104,6 +103,11 @@ fun SavedStoriesScreen() {
         )
     )
 
+    SavedStoriesContent(stories = sampleStories)
+}
+
+@Composable
+fun SavedStoriesContent(stories: List<SavedStory>) {
     Scaffold(
         containerColor = ScreenBackground,
         bottomBar = { SavedStoriesBottomBar() }
@@ -331,7 +335,23 @@ fun SavedStoriesBottomBar() {
 )
 @Composable
 fun SavedStoriesScreenPreview() {
+    val sampleStories = listOf(
+        SavedStory(
+            imageRes = R.drawable.story_old_stone_mill,
+            category = "PLACES",
+            title = "The Old Stone Mill",
+            location = "Cedar Creek",
+            readTime = "4 min read"
+        ),
+        SavedStory(
+            imageRes = R.drawable.story_town_hall_bell_foundry,
+            category = "PLACES",
+            title = "Town Hall Bell Foundry",
+            location = "Civic Square",
+            readTime = "5 min read"
+        )
+    )
     LocalloreTheme(dynamicColor = false) {
-        SavedStoriesScreen()
+        SavedStoriesContent(stories = sampleStories)
     }
 }
