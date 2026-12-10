@@ -1,4 +1,4 @@
-package com.example.locallore
+package com.example.locallore.view
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.locallore.R
 import com.example.locallore.ui.theme.ForestGreen
 import com.example.locallore.ui.theme.BackgroundColor
 
