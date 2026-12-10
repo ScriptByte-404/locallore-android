@@ -1,4 +1,4 @@
-package com.example.locallore
+package com.example.locallore.view
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
