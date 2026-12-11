@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LocalLOre"
+rootProject.name = "locallore"
 include(":app")
  
