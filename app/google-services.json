@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "643033793456",
+    "project_id": "locallore-fae12",
+    "storage_bucket": "locallore-fae12.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:643033793456:android:0a97e7d0b11ba38d6a8c75",
+        "android_client_info": {
+          "package_name": "com.example.locallore"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDd-MaSm707G4Dcgprw78g8cYt9hJa8JPY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
