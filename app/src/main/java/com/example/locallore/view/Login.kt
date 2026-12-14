@@ -1,9 +1,17 @@
 package com.example.locallore.view
 
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,6 +42,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,21 +53,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.locallore.R
+import com.example.locallore.model.UserModel
+import com.example.locallore.repo.UserRepo
+import com.example.locallore.repo.UserRepoImpl
 import com.example.locallore.ui.theme.LocalLOreTheme
+import com.example.locallore.viewmodel.UserViewModel
 
 private val DarkGreenPrimary = Color(0xFF1B4D3E)
 private val LightCreamBackground = Color(0xFFF8F5EE)
@@ -66,15 +77,51 @@ private val InputBorderColor = Color(0xFFEDE8DE)
 private val SubtitleGray = Color(0xFF6E7874)
 private val DarkTitleColor = Color(0xFF0D1C17)
 
+
+class LoginActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            LoginScreen(
+                onSignUpClick = {
+                    val intent = Intent(this, RegistrationActivity::class.java)
+                    startActivity(intent)
+                }
+            )
+        }
+    }
+}
 @Composable
 fun LoginScreen(
     onLoginClick: (String, String) -> Unit = { _, _ -> },
     onForgotPasswordClick: () -> Unit = {},
     onGuestClick: () -> Unit = {},
     onAdminClick: () -> Unit = {},
-    onSignUpClick: () -> Unit = {}
+    onSignUpClick: () -> Unit = {},
+    userViewModel: UserViewModel = remember {
+        try {
+            UserViewModel(UserRepoImpl())
+        } catch (_: Exception) {
+            UserViewModel(object : UserRepo {
+                override fun login(email: String, password: String, role: String, callback: (Boolean, String) -> Unit) {}
+                override fun register(fullName: String, email: String, password: String, role: String, callback: (Boolean, String, String) -> Unit) {}
+                override fun addUserToDatabase(id: String, model: UserModel, callback: (Boolean, String) -> Unit) {}
+                override fun editProfile(userId: String, model: UserModel, callback: (Boolean, String) -> Unit) {}
+                override fun deleteProfile(userId: String, callback: (Boolean, String) -> Unit) {}
+                override fun getUserById(id: String, callback: (Boolean, String, UserModel?) -> Unit) {}
+                override fun getAllUsers(callback: (Boolean, String, List<UserModel>?) -> Unit) {}
+                override fun logout(callback: (Boolean, String) -> Unit) {}
+                override fun forgotPassword(email: String, callback: (Boolean, String) -> Unit) {}
+            })
+        }
+    }
 ) {
-    var email by remember { mutableStateOf("claire.bennett@example.org") }
+
+    val context = LocalContext.current
+    val activity = context as? Activity
+
+    var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
 
@@ -313,7 +360,14 @@ fun LoginScreen(
 
                 // Log in Button
                 Button(
-                    onClick = { onLoginClick(email, password) },
+                    onClick = { userViewModel.login(email, password, "Contributor") { success, message ->
+                        if (success) {
+                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                            activity?.finish()
+                        } else {
+                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                        }
+                    } },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp),
@@ -332,60 +386,25 @@ fun LoginScreen(
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                // Continue as guest
-                Box(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "Continue as guest",
-                        color = DarkGreenPrimary,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.clickable { onGuestClick() }
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(18.dp))
-
-                // Use admin account
-                Box(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "Use admin account",
-                        color = DarkGreenPrimary,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.clickable { onAdminClick() }
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(28.dp))
-
                 // Footer: New to LocalLore? Sign up
-                Box(
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.Center
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = buildAnnotatedString {
-                            withStyle(style = SpanStyle(color = SubtitleGray, fontSize = 14.sp)) {
-                                append("New to LocalLore? ")
-                            }
-                            withStyle(
-                                style = SpanStyle(
-                                    color = DarkGreenPrimary,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            ) {
-                                append("Sign up")
-                            }
-                        },
-                        modifier = Modifier.clickable { onSignUpClick() }
+                        text = "New to LocalLore?",
+                        color = SubtitleGray,
+                        fontSize = 14.sp
                     )
+                    TextButton(onClick = onSignUpClick) {
+                        Text(
+                            text = "Sign up",
+                            color = DarkGreenPrimary,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))
