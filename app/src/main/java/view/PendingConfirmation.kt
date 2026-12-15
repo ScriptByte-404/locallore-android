@@ -41,7 +41,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.locallore.R
-import com.example.locallore.ui.theme.LocalloreTheme
+import com.example.locallore.ui.theme.LocalLOreTheme
 
 // ── Color palette matching the design ──────────────────────────────────────
 private val ScreenBackground = Color(0xFFFAF6F1)   // warm off-white / cream
@@ -61,7 +61,7 @@ class PendingConfirmationActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            LocalloreTheme(dynamicColor = false) {
+            LocalLOreTheme(dynamicColor = false) {
                 PendingConfirmationScreen()
             }
         }
@@ -219,7 +219,7 @@ fun PendingConfirmationScreen() {
 )
 @Composable
 fun PendingConfirmationScreenPreview() {
-    LocalloreTheme(dynamicColor = false) {
+    LocalLOreTheme(dynamicColor = false) {
         PendingConfirmationScreen()
     }
 }
