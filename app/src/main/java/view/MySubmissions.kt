@@ -47,7 +47,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.locallore.R
-import com.example.locallore.ui.theme.LocalloreTheme
+import com.example.locallore.ui.theme.LocalLOreTheme
 
 // ── Color palette matching the design ──────────────────────────────────────
 private val ScreenBackground = Color(0xFFFAF6F1)   // warm off-white / cream
@@ -93,7 +93,7 @@ class MySubmissionsActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            LocalloreTheme(dynamicColor = false) {
+            LocalLOreTheme(dynamicColor = false) {
                 MySubmissionsScreen(onBackClick = { finish() })
             }
         }
@@ -420,7 +420,7 @@ fun MySubmissionsScreenPreview() {
             rejectionNote = "Please add the source of the quoted passage before resubmitting."
         )
     )
-    LocalloreTheme(dynamicColor = false) {
+    LocalLOreTheme(dynamicColor = false) {
         MySubmissionsContent(
             submissions = sampleSubmissions,
             selectedFilterIndex = 0

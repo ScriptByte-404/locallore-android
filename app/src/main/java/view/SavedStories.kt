@@ -44,7 +44,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.locallore.R
-import com.example.locallore.ui.theme.LocalloreTheme
+import com.example.locallore.ui.theme.LocalLOreTheme
 
 // ── Color palette matching the design ──────────────────────────────────────
 private val ScreenBackground = Color(0xFFFAF6F1)   // warm off-white / cream
@@ -76,7 +76,7 @@ class SavedStoriesActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            LocalloreTheme(dynamicColor = false) {
+            LocalLOreTheme(dynamicColor = false) {
                 SavedStoriesScreen()
             }
         }
@@ -351,7 +351,7 @@ fun SavedStoriesScreenPreview() {
             readTime = "5 min read"
         )
     )
-    LocalloreTheme(dynamicColor = false) {
+    LocalLOreTheme(dynamicColor = false) {
         SavedStoriesContent(stories = sampleStories)
     }
 }
