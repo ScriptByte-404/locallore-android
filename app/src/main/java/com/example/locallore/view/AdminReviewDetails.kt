@@ -41,7 +41,7 @@ import com.example.locallore.R
 import com.example.locallore.ui.theme.ForestGreen
 
 
-class StoryDetailsActivity : ComponentActivity() {
+class AdminReviewDetailsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
