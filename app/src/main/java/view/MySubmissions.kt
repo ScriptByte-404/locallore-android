@@ -131,16 +131,31 @@ fun MySubmissionsScreen(onBackClick: () -> Unit = {}) {
         )
     )
 
-    val filters = listOf("All", "Pending", "Approved", "Rejected")
     var selectedFilterIndex by remember { mutableIntStateOf(0) }
 
-    // Filter submissions based on selected chip
     val filteredSubmissions = when (selectedFilterIndex) {
         1 -> submissions.filter { it.status == SubmissionStatus.PENDING }
         2 -> submissions.filter { it.status == SubmissionStatus.APPROVED }
         3 -> submissions.filter { it.status == SubmissionStatus.REJECTED }
         else -> submissions
     }
+
+    MySubmissionsContent(
+        submissions = filteredSubmissions,
+        selectedFilterIndex = selectedFilterIndex,
+        onFilterSelected = { selectedFilterIndex = it },
+        onBackClick = onBackClick
+    )
+}
+
+@Composable
+fun MySubmissionsContent(
+    submissions: List<Submission>,
+    selectedFilterIndex: Int,
+    onFilterSelected: (Int) -> Unit = {},
+    onBackClick: () -> Unit = {}
+) {
+    val filters = listOf("All", "Pending", "Approved", "Rejected")
 
     Scaffold(
         containerColor = ScreenBackground
@@ -204,7 +219,7 @@ fun MySubmissionsScreen(onBackClick: () -> Unit = {}) {
 
                     FilterChip(
                         selected = isSelected,
-                        onClick = { selectedFilterIndex = index },
+                        onClick = { onFilterSelected(index) },
                         label = {
                             Text(
                                 text = label,
@@ -228,7 +243,7 @@ fun MySubmissionsScreen(onBackClick: () -> Unit = {}) {
             Spacer(modifier = Modifier.height(16.dp))
 
             // ── Submission cards ──
-            filteredSubmissions.forEach { submission ->
+            submissions.forEach { submission ->
                 SubmissionCard(submission)
                 Spacer(modifier = Modifier.height(12.dp))
             }
@@ -378,7 +393,37 @@ fun SubmissionCard(submission: Submission) {
 )
 @Composable
 fun MySubmissionsScreenPreview() {
+    val sampleSubmissions = listOf(
+        Submission(
+            imageRes = R.drawable.story_sunday_mornings,
+            title = "Sunday mornings in Market Square",
+            author = "Claire Bennett",
+            date = "25 Nov",
+            status = SubmissionStatus.PENDING,
+            statusDescription = "Submitted 25 November"
+        ),
+        Submission(
+            imageRes = R.drawable.story_civic_square,
+            title = "Civic Square through the years",
+            author = "Claire Bennett",
+            date = "25 Nov",
+            status = SubmissionStatus.APPROVED,
+            statusDescription = "Published to LocalLore"
+        ),
+        Submission(
+            imageRes = R.drawable.story_old_courtyard,
+            title = "Stories from the old courtyard",
+            author = "Claire Bennett",
+            date = "25 Nov",
+            status = SubmissionStatus.REJECTED,
+            statusDescription = "Please revise and resubmit",
+            rejectionNote = "Please add the source of the quoted passage before resubmitting."
+        )
+    )
     LocalloreTheme(dynamicColor = false) {
-        MySubmissionsScreen()
+        MySubmissionsContent(
+            submissions = sampleSubmissions,
+            selectedFilterIndex = 0
+        )
     }
 }
