@@ -18,15 +18,7 @@
         android:theme="@style/Theme.LocalLOre">
 
         <activity
-<<<<<<< HEAD
-<<<<<<< HEAD
             android:name=".view.LoginActivity"
-=======
-            android:name="View.MainActivity"
->>>>>>> a9260f8 (Saved Stories)
-=======
-            android:name="view.MainActivity"
->>>>>>> 648e97d (SavedEmpty)
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.LocalLOre"
@@ -37,72 +29,21 @@
             </intent-filter>
         </activity>
 
-        <activity
-<<<<<<< HEAD
-            android:name=".view.MainActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.LocalLOre" />
+        <activity android:name=".view.RegistrationActivity" android:exported="false" />
+        <activity android:name=".view.MainActivity" android:exported="false" />
+        <activity android:name=".view.HomePageActivity" android:exported="false" />
+        <activity android:name=".view.AdminDashboardActivity" android:exported="false" />
+        <activity android:name=".view.AdminReviewDetailsActivity" android:exported="false" />
+        <activity android:name=".view.StoryDetailsActivity" android:exported="false" />
+        <activity android:name=".view.StoryRejectReasonActivity" android:exported="false" />
+        <activity android:name=".view.CommentActivity" android:exported="false" />
 
-        <activity
-            android:name=".view.HomePageActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.LocalLOre" />
+        <activity android:name="view.SavedStoriesActivity" android:exported="false" />
+        <activity android:name="view.SavedEmptyActivity" android:exported="false" />
+        <activity android:name="view.SubmitStoryActivity" android:exported="false" />
+        <activity android:name="view.PendingConfirmationActivity" android:exported="false" />
+        <activity android:name="view.MySubmissionsActivity" android:exported="false" />
 
-        <activity
-            android:name=".view.AdminReviewDetailsActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.LocalLOre" />
-
-        <activity
-            android:name=".view.StoryDetailsActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.LocalLOre" />
-
-        <activity
-            android:name=".view.StoryRejectReasonActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.LocalLOre" />
-
-        <activity
-            android:name=".view.CommentActivity"
-            android:exported="false"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.LocalLOre" />
-
-        <activity
-            android:name=".view.RegistrationActivity"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.LocalLOre"
-            android:windowSoftInputMode="adjustResize" />
-
-=======
-            android:name="view.SubmitStoryActivity"
-            android:exported="true"
-            android:label="Submit Story"
-            android:theme="@style/Theme.Locallore"
-            android:windowSoftInputMode="adjustResize" />
-<<<<<<< HEAD
->>>>>>> 3daf3af (SubmitStory)
-=======
-
-        <activity
-            android:name="view.PendingConfirmationActivity"
-            android:exported="false"
-            android:label="Pending Confirmation"
-            android:theme="@style/Theme.Locallore" />
-
-        <activity
-            android:name="view.MySubmissionsActivity"
-            android:exported="false"
-            android:label="My Submissions"
-            android:theme="@style/Theme.Locallore" />
->>>>>>> 3f8c786 (MySubmissions)
     </application>
 
 </manifest>
