@@ -1,4 +1,4 @@
-package com.example.locallore.ui.admin
+package com.example.locallore.view.admin
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.*

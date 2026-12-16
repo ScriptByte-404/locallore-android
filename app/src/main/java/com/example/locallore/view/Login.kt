@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
@@ -68,7 +69,7 @@ import com.example.locallore.R
 import com.example.locallore.model.UserModel
 import com.example.locallore.repo.UserRepo
 import com.example.locallore.repo.UserRepoImpl
-import com.example.locallore.ui.theme.LocalLOreTheme
+import com.example.locallore.view.theme.LocalLOreTheme
 import com.example.locallore.viewmodel.UserViewModel
 
 private val DarkGreenPrimary = Color(0xFF1B4D3E)
@@ -83,15 +84,38 @@ class LoginActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            LoginScreen(
-                onSignUpClick = {
-                    val intent = Intent(this, RegistrationActivity::class.java)
-                    startActivity(intent)
+            LocalLOreTheme {
+                var destination by remember { mutableStateOf(LoginDestination.Reader) }
+                BackHandler(enabled = destination != LoginDestination.Reader) {
+                    destination = LoginDestination.Reader
                 }
-            )
+
+                when (destination) {
+                    LoginDestination.Reader -> LoginScreen(
+                        onGuestClick = { destination = LoginDestination.Map },
+                        onAdminClick = { destination = LoginDestination.Admin },
+                        onSignUpClick = {
+                            val intent = Intent(this, RegistrationActivity::class.java)
+                            startActivity(intent)
+                        }
+                    )
+
+                    LoginDestination.Admin -> AdminLoginScreen(
+                        onUseReaderAccountClick = { destination = LoginDestination.Reader }
+                    )
+
+                    LoginDestination.Map -> MapScreen(
+                        onOpenStory = { story ->
+                            Toast.makeText(this, "Open story: ${story.title}", Toast.LENGTH_SHORT).show()
+                        }
+                    )
+                }
+            }
         }
     }
 }
+
+private enum class LoginDestination { Reader, Admin, Map }
 @Composable
 fun LoginScreen(
     onLoginClick: (String, String) -> Unit = { _, _ -> },
@@ -385,6 +409,21 @@ fun LoginScreen(
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextButton(onClick = onGuestClick) {
+                        Text("Continue as guest", color = DarkGreenPrimary, fontSize = 13.sp)
+                    }
+                    TextButton(onClick = onAdminClick) {
+                        Text("Admin sign in", color = DarkGreenPrimary, fontSize = 13.sp)
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // Footer: New to LocalLore? Sign up
                 Row(

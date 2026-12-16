@@ -1,4 +1,4 @@
-package com.example.locallore.ui.theme
+package com.example.locallore.view.theme
 
 import androidx.compose.ui.graphics.Color
 

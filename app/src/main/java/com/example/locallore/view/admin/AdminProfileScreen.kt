@@ -1,4 +1,4 @@
-package com.example.locallore.ui.admin
+package com.example.locallore.view.admin
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
@@ -21,8 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.Composable
 import com.example.locallore.R
-import com.example.locallore.ui.components.CategoryChip
-import com.example.locallore.ui.components.LL
+import com.example.locallore.view.components.CategoryChip
+import com.example.locallore.view.components.LL
 
 @Composable
 fun AdminProfileScreen(
