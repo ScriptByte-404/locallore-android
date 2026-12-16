@@ -1,4 +1,4 @@
-package com.example.locallore.ui.theme
+package com.example.locallore.view.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

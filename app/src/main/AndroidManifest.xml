@@ -38,11 +38,11 @@
         <activity android:name=".view.StoryRejectReasonActivity" android:exported="false" />
         <activity android:name=".view.CommentActivity" android:exported="false" />
 
-        <activity android:name="view.SavedStoriesActivity" android:exported="false" />
-        <activity android:name="view.SavedEmptyActivity" android:exported="false" />
-        <activity android:name="view.SubmitStoryActivity" android:exported="false" />
-        <activity android:name="view.PendingConfirmationActivity" android:exported="false" />
-        <activity android:name="view.MySubmissionsActivity" android:exported="false" />
+        <activity android:name=".view.SavedStoriesActivity" android:exported="false" />
+        <activity android:name=".view.SavedEmptyActivity" android:exported="false" />
+        <activity android:name=".view.SubmitStoryActivity" android:exported="false" />
+        <activity android:name=".view.PendingConfirmationActivity" android:exported="false" />
+        <activity android:name=".view.MySubmissionsActivity" android:exported="false" />
 
     </application>
 

@@ -71,7 +71,7 @@ import com.example.locallore.R
 import com.example.locallore.model.UserModel
 import com.example.locallore.repo.UserRepo
 import com.example.locallore.repo.UserRepoImpl
-import com.example.locallore.ui.theme.LocalLOreTheme
+import com.example.locallore.view.theme.LocalLOreTheme
 import com.example.locallore.viewmodel.UserViewModel
 
 private val DarkGreenPrimary = Color(0xFF1B4D3E)
