@@ -1,4 +1,4 @@
-package com.example.locallore.ui.search
+package com.example.locallore.view.search
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
@@ -31,9 +31,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.locallore.R
-import com.example.locallore.ui.components.BottomTab
-import com.example.locallore.ui.components.LL
-import com.example.locallore.ui.components.LocalLoreBottomBar
+import com.example.locallore.view.components.BottomTab
+import com.example.locallore.view.components.LL
+import com.example.locallore.view.components.LocalLoreBottomBar
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow

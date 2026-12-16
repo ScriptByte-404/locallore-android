@@ -38,7 +38,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.locallore.R
-import com.example.locallore.ui.theme.ForestGreen
+import com.example.locallore.view.theme.ForestGreen
 
 
 class AdminReviewDetailsActivity : ComponentActivity() {

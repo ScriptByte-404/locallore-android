@@ -1,4 +1,4 @@
-package com.example.locallore.ui.profile
+package com.example.locallore.view.profile
 
 import com.example.locallore.R
 import androidx.annotation.DrawableRes
@@ -23,10 +23,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.locallore.ui.components.BottomTab
-import com.example.locallore.ui.components.CategoryChip
-import com.example.locallore.ui.components.LL
-import com.example.locallore.ui.components.LocalLoreBottomBar
+import com.example.locallore.view.components.BottomTab
+import com.example.locallore.view.components.CategoryChip
+import com.example.locallore.view.components.LL
+import com.example.locallore.view.components.LocalLoreBottomBar
 
 @Composable
 fun ProfileScreen(

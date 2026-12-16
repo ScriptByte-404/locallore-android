@@ -1,4 +1,4 @@
-package com.example.locallore.ui.components
+package com.example.locallore.view.components
 
 import androidx.annotation.DrawableRes
 import androidx.compose.ui.res.painterResource

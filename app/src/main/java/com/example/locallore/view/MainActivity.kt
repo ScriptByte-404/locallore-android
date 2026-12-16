@@ -11,7 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.locallore.ui.theme.LocalLOreTheme
+import com.example.locallore.view.theme.LocalLOreTheme
 import androidx.activity.SystemBarStyle
 
 class MainActivity : ComponentActivity() {

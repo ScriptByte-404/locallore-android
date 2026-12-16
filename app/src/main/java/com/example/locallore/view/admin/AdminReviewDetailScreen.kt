@@ -1,4 +1,4 @@
-package com.example.locallore.ui.admin
+package com.example.locallore.view.admin
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
@@ -22,7 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.locallore.R
-import com.example.locallore.ui.components.LL
+import com.example.locallore.view.components.LL
 
 /* This file is fully self-contained: it only needs LocalLoreUi.kt (LL) and the icons.
    It does NOT use anything from AdminReviewQueueScreen.kt. */

@@ -1,4 +1,4 @@
-package view
+package com.example.locallore.view
 
 import android.content.Intent
 import android.os.Bundle
@@ -41,7 +41,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.locallore.R
-import com.example.locallore.ui.theme.LocalLOreTheme
+import com.example.locallore.view.theme.LocalLOreTheme
 
 // ── Color palette matching the design ──────────────────────────────────────
 private val ScreenBackground = Color(0xFFFAF6F1)   // warm off-white / cream

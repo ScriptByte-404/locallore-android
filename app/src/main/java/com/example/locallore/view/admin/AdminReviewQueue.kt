@@ -1,4 +1,4 @@
-package com.example.locallore.ui.admin
+package com.example.locallore.view.admin
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
@@ -24,7 +24,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.locallore.R
-import com.example.locallore.ui.components.LL
+import com.example.locallore.view.components.LL
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
