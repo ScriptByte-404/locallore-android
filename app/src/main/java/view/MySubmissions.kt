@@ -1,7 +1,9 @@
 package view
 
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
@@ -30,10 +32,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.lifecycle.viewmodel.compose.viewModel
+import viewModel.MySubmissionsViewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -91,7 +93,16 @@ data class Submission(
 class MySubmissionsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(
+                AndroidColor.TRANSPARENT,
+                AndroidColor.TRANSPARENT
+            ),
+            navigationBarStyle = SystemBarStyle.light(
+                AndroidColor.TRANSPARENT,
+                AndroidColor.TRANSPARENT
+            )
+        )
         setContent {
             LocalloreTheme(dynamicColor = false) {
                 MySubmissionsScreen(onBackClick = { finish() })
@@ -102,48 +113,38 @@ class MySubmissionsActivity : ComponentActivity() {
 
 // ── Main screen composable ─────────────────────────────────────────────────
 @Composable
-fun MySubmissionsScreen(onBackClick: () -> Unit = {}) {
-    val submissions = listOf(
+fun MySubmissionsScreen(
+    submissionsViewModel: MySubmissionsViewModel = viewModel(),
+    onBackClick: () -> Unit = {}
+) {
+    val uiState by submissionsViewModel.uiState.collectAsState()
+
+    val mappedSubmissions = uiState.filteredSubmissions.map { item ->
+        val imageRes = when (item.imageKey) {
+            "civic_square" -> R.drawable.story_civic_square
+            "old_courtyard" -> R.drawable.story_old_courtyard
+            else -> R.drawable.story_sunday_mornings
+        }
+        val mappedStatus = when (item.statusEnum()) {
+            model.SubmissionStatus.PENDING -> SubmissionStatus.PENDING
+            model.SubmissionStatus.APPROVED -> SubmissionStatus.APPROVED
+            model.SubmissionStatus.REJECTED -> SubmissionStatus.REJECTED
+        }
         Submission(
-            imageRes = R.drawable.story_sunday_mornings,
-            title = "Sunday mornings in Market Square",
-            author = "Claire Bennett",
-            date = "25 Nov",
-            status = SubmissionStatus.PENDING,
-            statusDescription = "Submitted 25 November"
-        ),
-        Submission(
-            imageRes = R.drawable.story_civic_square,
-            title = "Civic Square through the years",
-            author = "Claire Bennett",
-            date = "25 Nov",
-            status = SubmissionStatus.APPROVED,
-            statusDescription = "Published to LocalLore"
-        ),
-        Submission(
-            imageRes = R.drawable.story_old_courtyard,
-            title = "Stories from the old courtyard",
-            author = "Claire Bennett",
-            date = "25 Nov",
-            status = SubmissionStatus.REJECTED,
-            statusDescription = "Please revise and resubmit",
-            rejectionNote = "Please add the source of the quoted passage before resubmitting."
+            imageRes = imageRes,
+            title = item.title,
+            author = item.author,
+            date = item.submittedDate,
+            status = mappedStatus,
+            statusDescription = item.statusDescription,
+            rejectionNote = item.rejectionNote
         )
-    )
-
-    var selectedFilterIndex by remember { mutableIntStateOf(0) }
-
-    val filteredSubmissions = when (selectedFilterIndex) {
-        1 -> submissions.filter { it.status == SubmissionStatus.PENDING }
-        2 -> submissions.filter { it.status == SubmissionStatus.APPROVED }
-        3 -> submissions.filter { it.status == SubmissionStatus.REJECTED }
-        else -> submissions
     }
 
     MySubmissionsContent(
-        submissions = filteredSubmissions,
-        selectedFilterIndex = selectedFilterIndex,
-        onFilterSelected = { selectedFilterIndex = it },
+        submissions = mappedSubmissions,
+        selectedFilterIndex = uiState.selectedFilterIndex,
+        onFilterSelected = submissionsViewModel::onFilterSelected,
         onBackClick = onBackClick
     )
 }

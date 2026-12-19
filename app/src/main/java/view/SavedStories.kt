@@ -1,7 +1,9 @@
 package view
 
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
@@ -28,6 +30,10 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.viewmodel.compose.viewModel
+import viewModel.SavedStoriesViewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -74,7 +80,16 @@ data class SavedStory(
 class SavedStoriesActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(
+                AndroidColor.TRANSPARENT,
+                AndroidColor.TRANSPARENT
+            ),
+            navigationBarStyle = SystemBarStyle.light(
+                AndroidColor.TRANSPARENT,
+                AndroidColor.TRANSPARENT
+            )
+        )
         setContent {
             LocalloreTheme(dynamicColor = false) {
                 SavedStoriesScreen()
@@ -85,25 +100,26 @@ class SavedStoriesActivity : ComponentActivity() {
 
 // ── Main screen composable ─────────────────────────────────────────────────
 @Composable
-fun SavedStoriesScreen() {
-    val sampleStories = listOf(
-        SavedStory(
-            imageRes = R.drawable.story_old_stone_mill,
-            category = "PLACES",
-            title = "The Old Stone Mill",
-            location = "Cedar Creek",
-            readTime = "4 min read"
-        ),
-        SavedStory(
-            imageRes = R.drawable.story_town_hall_bell_foundry,
-            category = "PLACES",
-            title = "Town Hall Bell Foundry",
-            location = "Civic Square",
-            readTime = "5 min read"
-        )
-    )
+fun SavedStoriesScreen(
+    savedViewModel: SavedStoriesViewModel = viewModel()
+) {
+    val uiState by savedViewModel.uiState.collectAsState()
 
-    SavedStoriesContent(stories = sampleStories)
+    val mappedStories = uiState.stories.map { item ->
+        val imageRes = when (item.imageKey) {
+            "town_hall_bell_foundry" -> R.drawable.story_town_hall_bell_foundry
+            else -> R.drawable.story_old_stone_mill
+        }
+        SavedStory(
+            imageRes = imageRes,
+            category = item.category,
+            title = item.title,
+            location = item.location,
+            readTime = item.readTime
+        )
+    }
+
+    SavedStoriesContent(stories = mappedStories)
 }
 
 @Composable

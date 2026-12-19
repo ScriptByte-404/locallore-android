@@ -1,7 +1,9 @@
 package view
 
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
@@ -31,11 +33,11 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.lifecycle.viewmodel.compose.viewModel
+import viewModel.SubmitStoryUiState
+import viewModel.SubmitStoryViewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -70,10 +72,19 @@ private val ArrowColor = Color(0xFF1B1B1B)           // back arrow tint
 class SubmitStoryActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(
+                AndroidColor.TRANSPARENT,
+                AndroidColor.TRANSPARENT
+            ),
+            navigationBarStyle = SystemBarStyle.light(
+                AndroidColor.TRANSPARENT,
+                AndroidColor.TRANSPARENT
+            )
+        )
         setContent {
             LocalloreTheme(dynamicColor = false) {
-                SubmitStoryScreen()
+                SubmitStoryScreen(onBackClick = { finish() })
             }
         }
     }
@@ -81,14 +92,31 @@ class SubmitStoryActivity : ComponentActivity() {
 
 // ── Main screen composable ─────────────────────────────────────────────────
 @Composable
-fun SubmitStoryScreen(onBackClick: () -> Unit = {}) {
-    var storyTitle by remember { mutableStateOf("") }
-    var storyBody by remember { mutableStateOf("") }
-    var selectedCategoryIndex by remember { mutableIntStateOf(0) }
-    var isSubmitted by remember { mutableStateOf(false) }
+fun SubmitStoryScreen(
+    submitViewModel: SubmitStoryViewModel = viewModel(),
+    onBackClick: () -> Unit = {}
+) {
+    val uiState by submitViewModel.uiState.collectAsState()
 
-    val categories = listOf("Memories", "Places", "Festivals", "Traditions")
+    SubmitStoryContent(
+        uiState = uiState,
+        onBackClick = onBackClick,
+        onTitleChange = submitViewModel::onTitleChange,
+        onCategorySelected = submitViewModel::onCategorySelected,
+        onBodyChange = submitViewModel::onBodyChange,
+        onSubmitClick = submitViewModel::submitStory
+    )
+}
 
+@Composable
+fun SubmitStoryContent(
+    uiState: SubmitStoryUiState,
+    onBackClick: () -> Unit = {},
+    onTitleChange: (String) -> Unit = {},
+    onCategorySelected: (Int) -> Unit = {},
+    onBodyChange: (String) -> Unit = {},
+    onSubmitClick: () -> Unit = {}
+) {
     Scaffold(
         containerColor = ScreenBackground
     ) { innerPadding ->
@@ -140,8 +168,8 @@ fun SubmitStoryScreen(onBackClick: () -> Unit = {}) {
             Spacer(modifier = Modifier.height(8.dp))
 
             OutlinedTextField(
-                value = storyTitle,
-                onValueChange = { storyTitle = it },
+                value = uiState.title,
+                onValueChange = onTitleChange,
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -178,12 +206,12 @@ fun SubmitStoryScreen(onBackClick: () -> Unit = {}) {
                     .padding(horizontal = 20.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                categories.forEachIndexed { index, category ->
-                    val isSelected = index == selectedCategoryIndex
+                uiState.categories.forEachIndexed { index, category ->
+                    val isSelected = index == uiState.selectedCategoryIndex
 
                     FilterChip(
                         selected = isSelected,
-                        onClick = { selectedCategoryIndex = index },
+                        onClick = { onCategorySelected(index) },
                         label = {
                             Text(
                                 text = category,
@@ -223,8 +251,8 @@ fun SubmitStoryScreen(onBackClick: () -> Unit = {}) {
 
             // ── Story body text field ──
             OutlinedTextField(
-                value = storyBody,
-                onValueChange = { storyBody = it },
+                value = uiState.body,
+                onValueChange = onBodyChange,
                 minLines = 12,
                 shape = RoundedCornerShape(12.dp),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -240,13 +268,24 @@ fun SubmitStoryScreen(onBackClick: () -> Unit = {}) {
                     .padding(horizontal = 20.dp)
             )
 
+            if (uiState.errorMessage != null) {
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = uiState.errorMessage,
+                    fontSize = 13.sp,
+                    color = Color(0xFFC0392B),
+                    modifier = Modifier.padding(horizontal = 20.dp)
+                )
+            }
+
             Spacer(modifier = Modifier.height(24.dp))
 
             // ── Bottom button: toggles between "Submit for review" and "Finish uploading photos" ──
-            if (!isSubmitted) {
+            if (!uiState.isSubmitted) {
                 // Filled dark green button
                 Button(
-                    onClick = { isSubmitted = true },
+                    onClick = onSubmitClick,
+                    enabled = !uiState.isSubmitting,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 20.dp)
@@ -258,7 +297,7 @@ fun SubmitStoryScreen(onBackClick: () -> Unit = {}) {
                     )
                 ) {
                     Text(
-                        text = "Submit for review",
+                        text = if (uiState.isSubmitting) "Submitting..." else "Submit for review",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -300,6 +339,6 @@ fun SubmitStoryScreen(onBackClick: () -> Unit = {}) {
 @Composable
 fun SubmitStoryScreenPreview() {
     LocalloreTheme(dynamicColor = false) {
-        SubmitStoryScreen()
+        SubmitStoryContent(uiState = SubmitStoryUiState())
     }
 }
