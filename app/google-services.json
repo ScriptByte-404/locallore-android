@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "643033793456",
+    "firebase_url": "https://locallore-fae12-default-rtdb.firebaseio.com",
     "project_id": "locallore-fae12",
     "storage_bucket": "locallore-fae12.firebasestorage.app"
   },
