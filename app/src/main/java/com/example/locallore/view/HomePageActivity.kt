@@ -2,10 +2,12 @@ package com.example.locallore.view
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,9 +15,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,6 +34,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,29 +56,90 @@ import androidx.compose.ui.unit.sp
 import com.example.locallore.R
 import com.example.locallore.view.theme.ForestGreen
 import com.example.locallore.view.theme.BackgroundColor
+import com.example.locallore.view.theme.LocalLOreTheme
 
 class HomePageActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(
+                android.graphics.Color.TRANSPARENT,
+                android.graphics.Color.TRANSPARENT
+            ),
+            navigationBarStyle = SystemBarStyle.light(
+                android.graphics.Color.TRANSPARENT,
+                android.graphics.Color.TRANSPARENT
+            )
+        )
         setContent {
-            HomePage()
+            LocalLOreTheme(dynamicColor = false) {
+                HomePage()
+            }
         }
     }
 }
 
 @Composable
 fun HomePage() {
-    val searching by remember { mutableStateOf("") }
+    var searching by remember { mutableStateOf("") }
     var saved1 by remember { mutableStateOf(false) }
     var saved2 by remember { mutableStateOf(false) }
 
+    Scaffold(
+        containerColor = BackgroundColor,
+        bottomBar = {
+            Surface(color = BackgroundColor) {
+                Column(modifier = Modifier.navigationBarsPadding()) {
+                    HorizontalDivider(color = Color(0xFFE6E2DA))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        HomeBottomNavItem(
+                            iconRes = R.drawable.baseline_home_24,
+                            label = "Home",
+                            selected = true,
+                            onClick = { /*TODO*/ },
+                            modifier = Modifier.weight(1f)
+                        )
+                        HomeBottomNavItem(
+                            iconRes = R.drawable.baseline_search_24,
+                            label = "Search",
+                            onClick = { /*TODO*/ },
+                            modifier = Modifier.weight(1f)
+                        )
+                        HomeBottomNavItem(
+                            iconRes = R.drawable.baseline_map_24,
+                            label = "Map",
+                            onClick = { /*TODO*/ },
+                            modifier = Modifier.weight(1f)
+                        )
+                        HomeBottomNavItem(
+                            iconRes = R.drawable.baseline_bookmark_24,
+                            label = "Saved",
+                            onClick = { /*TODO*/ },
+                            modifier = Modifier.weight(1f)
+                        )
+                        HomeBottomNavItem(
+                            iconRes = R.drawable.profile,
+                            label = "Profile",
+                            onClick = { /*TODO*/ },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+            }
+        }
+    ) { innerPadding ->
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(color = BackgroundColor)
-            .padding(16.dp)
+            .padding(innerPadding)
             .verticalScroll(rememberScrollState())
+            .padding(16.dp)
     ) {
 
         Text(
@@ -107,7 +174,7 @@ fun HomePage() {
                 focusedBorderColor = ForestGreen.copy(alpha = 0.1f)
             ),
             placeholder = { Text("Search places, stories, traditions ...") },
-            onValueChange = {},
+            onValueChange = { searching = it },
             modifier = Modifier.fillMaxWidth(),
             leadingIcon = {
                 Icon(
@@ -427,10 +494,7 @@ fun HomePage() {
         Spacer(modifier = Modifier.height(10.dp))
 
         Column (
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .verticalScroll(rememberScrollState())
+            modifier = Modifier.fillMaxWidth()
         ) {
             // Latest Story 1
             Button(
@@ -556,70 +620,31 @@ fun HomePage() {
                 }
             }
         }
+    }
+    }
+}
 
-        HorizontalDivider()
-        Row(modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly) {
-            Column(verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
-                IconButton(onClick = { /*TODO*/ }) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.baseline_home_24),
-                        contentDescription = "Home",
-                        modifier = Modifier.size(30.dp)
-                    )
-                }
-
-                Text(text = "Home")
-            }
-
-            Column(verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
-                IconButton(onClick = { /*TODO*/ }) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.baseline_search_24),
-                        contentDescription = "Search",
-                        modifier = Modifier.size(30.dp)
-                    )
-                }
-
-                Text(text = "Search")
-            }
-
-            Column(verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
-                IconButton(onClick = { /*TODO*/ }) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.baseline_map_24),
-                        contentDescription = "Map",
-                        modifier = Modifier.size(30.dp)
-                    )
-                }
-
-                Text(text = "Map")
-            }
-
-            Column(verticalArrangement = Arrangement.Center,horizontalAlignment = Alignment.CenterHorizontally) {
-                IconButton(onClick = { /*TODO*/ }) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.baseline_bookmark_24),
-                        contentDescription = "Saved",
-                        modifier = Modifier.size(30.dp)
-                    )
-                }
-
-                Text(text = "Saved")
-            }
-
-            Column(verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                IconButton(onClick = { /*TODO*/ }) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.profile),
-                        contentDescription = "Profile",
-                        modifier = Modifier.size(30.dp)
-                    )
-                }
-
-                Text(text = "Profile")
-            }
-        }
+@Composable
+private fun HomeBottomNavItem(
+    iconRes: Int,
+    label: String,
+    selected: Boolean = false,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val tint = if (selected) ForestGreen else Color(0xFF5F6A65)
+    Box(
+        modifier = modifier
+            .fillMaxHeight()
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            painter = painterResource(id = iconRes),
+            contentDescription = label,
+            tint = tint,
+            modifier = Modifier.size(24.dp)
+        )
     }
 }
 

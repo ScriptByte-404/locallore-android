@@ -427,7 +427,6 @@ fun RegisterScreen(
                                 fullName = fullName,
                                 id = userId,
                                 email = email,
-                                password = password,
                                 role = selectedRole
 
                             )

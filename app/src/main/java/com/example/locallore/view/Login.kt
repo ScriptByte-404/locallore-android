@@ -1,11 +1,11 @@
 package com.example.locallore.view
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
@@ -36,6 +36,8 @@ import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -55,6 +57,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -85,43 +88,21 @@ class LoginActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             LocalLOreTheme {
-                var destination by remember { mutableStateOf(LoginDestination.Reader) }
-                BackHandler(enabled = destination != LoginDestination.Reader) {
-                    destination = LoginDestination.Reader
-                }
-
-                when (destination) {
-                    LoginDestination.Reader -> LoginScreen(
-                        onGuestClick = { destination = LoginDestination.Map },
-                        onAdminClick = { destination = LoginDestination.Admin },
-                        onSignUpClick = {
-                            val intent = Intent(this, RegistrationActivity::class.java)
-                            startActivity(intent)
-                        }
-                    )
-
-                    LoginDestination.Admin -> AdminLoginScreen(
-                        onUseReaderAccountClick = { destination = LoginDestination.Reader }
-                    )
-
-                    LoginDestination.Map -> MapScreen(
-                        onOpenStory = { story ->
-                            Toast.makeText(this, "Open story: ${story.title}", Toast.LENGTH_SHORT).show()
-                        }
-                    )
-                }
+                LoginScreen(
+                    onSignUpClick = {
+                        val intent = Intent(this, RegistrationActivity::class.java)
+                        startActivity(intent)
+                    }
+                )
             }
         }
     }
 }
 
-private enum class LoginDestination { Reader, Admin, Map }
 @Composable
 fun LoginScreen(
     onLoginClick: (String, String) -> Unit = { _, _ -> },
     onForgotPasswordClick: () -> Unit = {},
-    onGuestClick: () -> Unit = {},
-    onAdminClick: () -> Unit = {},
     onSignUpClick: () -> Unit = {},
     userViewModel: UserViewModel = remember {
         try {
@@ -144,8 +125,13 @@ fun LoginScreen(
 
     val context = LocalContext.current
     val activity = context as? Activity
+    val isPreview = LocalInspectionMode.current
+    val prefs = remember(context, isPreview) {
+        if (isPreview) null else context.getSharedPreferences("locallore_auth", Context.MODE_PRIVATE)
+    }
 
-    var email by remember { mutableStateOf("") }
+    var rememberMe by remember { mutableStateOf(prefs?.getBoolean("remember_me", false) ?: false) }
+    var email by remember { mutableStateOf(if (rememberMe) prefs?.getString("saved_email", "") ?: "" else "") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
 
@@ -364,13 +350,35 @@ fun LoginScreen(
                     )
                 )
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-                // Forgot Password Link
-                Box(
+                // Remember Me & Forgot Password Row
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.CenterEnd
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.clickable { rememberMe = !rememberMe }
+                    ) {
+                        Checkbox(
+                            checked = rememberMe,
+                            onCheckedChange = { rememberMe = it },
+                            colors = CheckboxDefaults.colors(
+                                checkedColor = DarkGreenPrimary,
+                                uncheckedColor = SubtitleGray,
+                                checkmarkColor = Color.White
+                            )
+                        )
+                        Text(
+                            text = "Remember me",
+                            color = DarkTitleColor,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+
                     Text(
                         text = "Forgot password?",
                         color = DarkGreenPrimary,
@@ -380,18 +388,33 @@ fun LoginScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 // Log in Button
                 Button(
-                    onClick = { userViewModel.login(email, password, "Contributor") { success, message ->
-                        if (success) {
-                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-                            activity?.finish()
-                        } else {
-                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                    onClick = {
+                        val trimmedEmail = email.trim()
+                        if (trimmedEmail.isEmpty() || password.isEmpty()) {
+                            Toast.makeText(context, "Please enter email and password", Toast.LENGTH_SHORT).show()
+                            return@Button
                         }
-                    } },
+                        userViewModel.login(trimmedEmail, password, "Contributor") { success, message ->
+                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                            if (success) {
+                                prefs?.edit()?.apply {
+                                    putBoolean("remember_me", rememberMe)
+                                    if (rememberMe) {
+                                        putString("saved_email", trimmedEmail)
+                                    } else {
+                                        remove("saved_email")
+                                    }
+                                    apply()
+                                }
+                                context.startActivity(Intent(context, HomePageActivity::class.java))
+                                activity?.finish()
+                            }
+                        }
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp),
@@ -408,22 +431,7 @@ fun LoginScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(20.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    TextButton(onClick = onGuestClick) {
-                        Text("Continue as guest", color = DarkGreenPrimary, fontSize = 13.sp)
-                    }
-                    TextButton(onClick = onAdminClick) {
-                        Text("Admin sign in", color = DarkGreenPrimary, fontSize = 13.sp)
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(24.dp))
 
                 // Footer: New to LocalLore? Sign up
                 Row(
