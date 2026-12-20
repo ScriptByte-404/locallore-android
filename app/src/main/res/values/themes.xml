@@ -2,4 +2,8 @@
 <resources>
 
     <style name="Theme.LocalLOre" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.LocalLOre.Splash" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#1F4D3A</item>
+    </style>
 </resources>
