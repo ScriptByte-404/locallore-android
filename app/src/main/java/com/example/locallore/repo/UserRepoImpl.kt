@@ -130,15 +130,17 @@ class UserRepoImpl : UserRepo {
         ref.addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 if (snapshot.exists()) {
-                    var _allUsers = mutableListOf<UserModel>()
+                    val _allUsers = mutableListOf<UserModel>()
 
-                    for(data in snapshot.children) {
+                    for (data in snapshot.children) {
                         val user = data.getValue(UserModel::class.java)
                         if (user != null) {
                             _allUsers.add(user)
                         }
                     }
-                    callback(true, "fetched",_allUsers)
+                    callback(true, "fetched", _allUsers)
+                } else {
+                    callback(true, "No users found", emptyList())
                 }
             }
 
