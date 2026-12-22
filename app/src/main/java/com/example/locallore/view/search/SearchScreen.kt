@@ -35,7 +35,6 @@ import com.example.locallore.view.components.BottomTab
 import com.example.locallore.view.components.LL
 import com.example.locallore.view.components.LocalLoreBottomBar
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -87,41 +86,17 @@ interface StoryRepository {
     suspend fun search(filters: SearchFilters): List<StoryResult>
 }
 
-/** Temporary in-memory data so the screen works before the database exists. */
-class FakeStoryRepository : StoryRepository {
-    override suspend fun search(filters: SearchFilters): List<StoryResult> {
-        delay(250) // pretend to wait for a network or database call
-        val q = filters.query.trim()
-        return sampleResults
-            .filter { s ->
-                q.isEmpty() || listOf(s.title, s.place, s.area, s.category)
-                    .any { it.contains(q, ignoreCase = true) }
-            }
-            .filter { filters.type == "All types" || it.category == filters.type }
-            .filter { filters.radiusMi == null || it.distanceMi <= filters.radiusMi }
-            .let { list ->
-                when (filters.sort) {
-                    SortOption.Nearest -> list.sortedBy { it.distanceMi }
-                    SortOption.ShortestRead -> list.sortedBy { it.readMinutes }
-                }
-            }
-    }
+/** Empty repository placeholder until the Firebase story backend is wired. */
+class EmptyStoryRepository : StoryRepository {
+    override suspend fun search(filters: SearchFilters): List<StoryResult> = emptyList()
 }
-
-internal val sampleResults = listOf(
-    StoryResult("1", "The Old Stone Mill", "Places", "Cedar Creek", "Millbrook", 0.4, 4),
-    StoryResult("2", "Town Hall Bell Foundry", "Places", "Civic Square", "Millbrook", 0.6, 5),
-    StoryResult("3", "Autumn Market Square", "Memories", "Old Town", "Millbrook", 0.8, 4),
-    StoryResult("4", "The courtyard behind Baker's Lane", "Memories", "Baker's Lane", "Millbrook", 1.4, 3),
-    StoryResult("5", "The Lighthouse Keeper's Diary", "Places", "Harbour Point", "Seaton", 5.2, 6)
-)
 
 @OptIn(FlowPreview::class)
 class SearchViewModel(
-    private val repository: StoryRepository = FakeStoryRepository()
+    private val repository: StoryRepository = EmptyStoryRepository()
 ) : ViewModel() {
 
-    private val filters = MutableStateFlow(SearchFilters(query = "Millbrook"))
+    private val filters = MutableStateFlow(SearchFilters(query = ""))
     private val _state = MutableStateFlow(SearchUiState(filters = filters.value))
     val state: StateFlow<SearchUiState> = _state.asStateFlow()
 
@@ -162,6 +137,7 @@ private fun radiusLabel(r: Double?): String =
 @Composable
 fun SearchRoute(
     viewModel: SearchViewModel = viewModel(),
+    showBottomBar: Boolean = true,
     onStoryClick: (StoryResult) -> Unit = {},
     onHelpClick: () -> Unit = {},
     onFiltersClick: () -> Unit = {},
@@ -170,6 +146,7 @@ fun SearchRoute(
     val state by viewModel.state.collectAsState()
     SearchScreen(
         state = state,
+        showBottomBar = showBottomBar,
         onQueryChange = viewModel::onQueryChange,
         onTypeChange = viewModel::onTypeChange,
         onRadiusChange = viewModel::onRadiusChange,
@@ -186,6 +163,7 @@ fun SearchRoute(
 @Composable
 fun SearchScreen(
     state: SearchUiState,
+    showBottomBar: Boolean = true,
     onQueryChange: (String) -> Unit = {},
     onTypeChange: (String) -> Unit = {},
     onRadiusChange: (Double?) -> Unit = {},
@@ -201,26 +179,36 @@ fun SearchScreen(
 
     Scaffold(
         containerColor = LL.Cream,
-        bottomBar = { LocalLoreBottomBar(BottomTab.Search, onTabSelected) }
+        bottomBar = { if (showBottomBar) LocalLoreBottomBar(BottomTab.Search, onTabSelected) }
     ) { padding ->
         LazyColumn(
             modifier = Modifier.padding(padding).fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+            contentPadding = PaddingValues(vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Text("Search stories", style = LL.heading(32), modifier = Modifier.weight(1f))
                     IconButton(onClick = onHelpClick) {
                         Icon(painterResource(R.drawable.help), "Help", tint = LL.Green, modifier = Modifier.size(26.dp))
                     }
                 }
             }
-            item { SearchField(f.query, onQueryChange) }
+            item {
+                Box(Modifier.padding(horizontal = 20.dp)) {
+                    SearchField(f.query, onQueryChange)
+                }
+            }
             item {
                 Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TypeChip(f.type, onTypeChange)
@@ -231,17 +219,26 @@ fun SearchScreen(
 
             when {
                 state.error != null -> item {
-                    Text(state.error, color = LL.Red, fontSize = 15.sp, modifier = Modifier.padding(vertical = 24.dp))
+                    Text(
+                        state.error,
+                        color = LL.Red,
+                        fontSize = 15.sp,
+                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 24.dp)
+                    )
                 }
                 state.isLoading && state.results.isEmpty() -> item {
                     Box(Modifier.fillMaxWidth().padding(top = 48.dp), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator(color = LL.Green)
                     }
                 }
-                showEmpty -> item { EmptyState(onClearFilters) }
+                showEmpty -> item {
+                    Box(Modifier.padding(horizontal = 20.dp)) {
+                        EmptyState(onClearFilters)
+                    }
+                }
                 else -> {
                     item {
-                        Column {
+                        Column(Modifier.padding(horizontal = 20.dp)) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 val n = state.results.size
                                 Text(
@@ -254,7 +251,11 @@ fun SearchScreen(
                             Text("Local voices. A shared history.", color = LL.Green, fontSize = 15.sp)
                         }
                     }
-                    items(state.results, key = { it.id }) { story -> StoryCard(story) { onStoryClick(story) } }
+                    items(state.results, key = { it.id }) { story ->
+                        Box(Modifier.padding(horizontal = 20.dp)) {
+                            StoryCard(story) { onStoryClick(story) }
+                        }
+                    }
                 }
             }
         }
@@ -368,17 +369,17 @@ private fun FilterChipPill(
         shape = RoundedCornerShape(50),
         color = if (selected) LL.GreenSoft else LL.Card,
         border = BorderStroke(1.dp, if (selected) LL.Green else LL.Divider),
-        modifier = Modifier.height(44.dp)
+        modifier = Modifier.height(40.dp)
     ) {
-        Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             leadingIcon?.let {
-                Icon(painterResource(it), null, tint = LL.Green, modifier = Modifier.size(20.dp))
-                Spacer(Modifier.width(8.dp))
+                Icon(painterResource(it), null, tint = LL.Green, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
             }
-            Text(label, color = LL.Green, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+            Text(label, color = LL.Green, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
             trailingIcon?.let {
-                Spacer(Modifier.width(8.dp))
-                Icon(painterResource(it), null, tint = LL.Green, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Icon(painterResource(it), null, tint = LL.Green, modifier = Modifier.size(16.dp))
             }
         }
     }
@@ -445,12 +446,6 @@ private fun StoryCard(story: StoryResult, onClick: () -> Unit) {
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 850, showSystemUi = true)
 @Composable
-private fun SearchResultsPreview() = SearchScreen(
-    SearchUiState(SearchFilters(query = "Millbrook"), isLoading = false, results = sampleResults.take(4))
-)
-
-@Preview(showBackground = true, widthDp = 390, heightDp = 850, showSystemUi = true)
-@Composable
 private fun SearchEmptyPreview() = SearchScreen(
-    SearchUiState(SearchFilters(query = "Millbrook", radiusMi = 0.1), isLoading = false, results = emptyList())
+    SearchUiState(SearchFilters(query = "", radiusMi = 0.1), isLoading = false, results = emptyList())
 )
