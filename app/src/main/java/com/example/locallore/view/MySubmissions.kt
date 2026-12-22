@@ -102,35 +102,10 @@ class MySubmissionsActivity : ComponentActivity() {
 
 // ── Main screen composable ─────────────────────────────────────────────────
 @Composable
-fun MySubmissionsScreen(onBackClick: () -> Unit = {}) {
-    val submissions = listOf(
-        Submission(
-            imageRes = R.drawable.story_sunday_mornings,
-            title = "Sunday mornings in Market Square",
-            author = "Claire Bennett",
-            date = "25 Nov",
-            status = SubmissionStatus.PENDING,
-            statusDescription = "Submitted 25 November"
-        ),
-        Submission(
-            imageRes = R.drawable.story_civic_square,
-            title = "Civic Square through the years",
-            author = "Claire Bennett",
-            date = "25 Nov",
-            status = SubmissionStatus.APPROVED,
-            statusDescription = "Published to LocalLore"
-        ),
-        Submission(
-            imageRes = R.drawable.story_old_courtyard,
-            title = "Stories from the old courtyard",
-            author = "Claire Bennett",
-            date = "25 Nov",
-            status = SubmissionStatus.REJECTED,
-            statusDescription = "Please revise and resubmit",
-            rejectionNote = "Please add the source of the quoted passage before resubmitting."
-        )
-    )
-
+fun MySubmissionsScreen(
+    submissions: List<Submission> = emptyList(),
+    onBackClick: () -> Unit = {}
+) {
     var selectedFilterIndex by remember { mutableIntStateOf(0) }
 
     val filteredSubmissions = when (selectedFilterIndex) {
@@ -242,10 +217,36 @@ fun MySubmissionsContent(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // ── Submission cards ──
-            submissions.forEach { submission ->
-                SubmissionCard(submission)
-                Spacer(modifier = Modifier.height(12.dp))
+            // ── Submission cards or empty state ──
+            if (submissions.isEmpty()) {
+                Card(
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = CardBackground),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp)
+                ) {
+                    Column(modifier = Modifier.padding(20.dp)) {
+                        Text(
+                            text = "No submissions yet",
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = StoryTitleColor
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "Stories you submit for review will appear here.",
+                            fontSize = 13.sp,
+                            color = MetaGray
+                        )
+                    }
+                }
+            } else {
+                submissions.forEach { submission ->
+                    SubmissionCard(submission)
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))

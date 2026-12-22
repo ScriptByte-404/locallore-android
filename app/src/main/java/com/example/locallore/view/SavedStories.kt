@@ -85,25 +85,19 @@ class SavedStoriesActivity : ComponentActivity() {
 
 // ── Main screen composable ─────────────────────────────────────────────────
 @Composable
-fun SavedStoriesScreen(showBottomBar: Boolean = true) {
-    val sampleStories = listOf(
-        SavedStory(
-            imageRes = R.drawable.story_old_stone_mill,
-            category = "PLACES",
-            title = "The Old Stone Mill",
-            location = "Cedar Creek",
-            readTime = "4 min read"
-        ),
-        SavedStory(
-            imageRes = R.drawable.story_town_hall_bell_foundry,
-            category = "PLACES",
-            title = "Town Hall Bell Foundry",
-            location = "Civic Square",
-            readTime = "5 min read"
+fun SavedStoriesScreen(
+    stories: List<SavedStory> = emptyList(),
+    showBottomBar: Boolean = true,
+    onExploreClick: () -> Unit = {}
+) {
+    if (stories.isEmpty()) {
+        SavedEmptyScreen(
+            showBottomBar = showBottomBar,
+            onExploreClick = onExploreClick
         )
-    )
-
-    SavedStoriesContent(stories = sampleStories, showBottomBar = showBottomBar)
+    } else {
+        SavedStoriesContent(stories = stories, showBottomBar = showBottomBar)
+    }
 }
 
 @Composable

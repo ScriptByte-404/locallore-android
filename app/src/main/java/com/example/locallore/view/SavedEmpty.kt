@@ -68,10 +68,13 @@ class SavedEmptyActivity : ComponentActivity() {
 
 // ── Main screen composable ─────────────────────────────────────────────────
 @Composable
-fun SavedEmptyScreen() {
+fun SavedEmptyScreen(
+    showBottomBar: Boolean = true,
+    onExploreClick: () -> Unit = {}
+) {
     Scaffold(
         containerColor = ScreenBackground,
-        bottomBar = { SavedEmptyBottomBar() }
+        bottomBar = { if (showBottomBar) SavedEmptyBottomBar() }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -160,7 +163,7 @@ fun SavedEmptyScreen() {
 
                 // ── "Explore stories" button ──
                 Button(
-                    onClick = { },
+                    onClick = onExploreClick,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp),

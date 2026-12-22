@@ -397,16 +397,23 @@ fun HomePage() {
                 )
 
                 HomeTab.Map -> MapScreen(
+                    stories = emptyList(),
                     onOpenStory = { story ->
                         Toast.makeText(context, "Open story: ${story.title}", Toast.LENGTH_SHORT).show()
                     }
                 )
 
-                HomeTab.Saved -> SavedStoriesScreen(showBottomBar = false)
+                HomeTab.Saved -> SavedStoriesScreen(
+                    showBottomBar = false,
+                    onExploreClick = { selectedTab = HomeTab.Home }
+                )
 
                 HomeTab.Profile -> ProfileScreen(
                     name = userName,
                     role = userRole,
+                    submitted = 0,
+                    saved = 0,
+                    comments = 0,
                     showBottomBar = false,
                     onMySubmissions = {
                         context.startActivity(Intent(context, MySubmissionsActivity::class.java))
