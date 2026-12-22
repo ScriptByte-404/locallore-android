@@ -1,5 +1,6 @@
 package com.example.locallore.view
 
+import android.content.Context
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -39,6 +40,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -54,10 +57,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.locallore.R
+import com.example.locallore.model.UserModel
 import com.example.locallore.view.search.SearchRoute
 import com.example.locallore.view.theme.ForestGreen
 import com.example.locallore.view.theme.BackgroundColor
 import com.example.locallore.view.theme.LocalLOreTheme
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.FirebaseDatabase
 
 class HomePageActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -85,6 +91,54 @@ private enum class HomeTab { Home, Search }
 @Composable
 fun HomePage() {
     val context = LocalContext.current
+    val isPreview = LocalInspectionMode.current
+
+    val currentUser = remember(isPreview) {
+        if (isPreview) null else runCatching { FirebaseAuth.getInstance().currentUser }.getOrNull()
+    }
+    val uid = currentUser?.uid
+    val prefs = remember(context, isPreview) {
+        if (isPreview) null else context.getSharedPreferences("locallore_auth", Context.MODE_PRIVATE)
+    }
+    val cachedName = remember(uid, prefs) {
+        if (uid != null && prefs?.getString("saved_uid", null) == uid) {
+            prefs.getString("user_full_name", null)?.takeIf { it.isNotBlank() }
+        } else {
+            null
+        }
+    }
+
+    var userName by remember(uid) {
+        mutableStateOf(
+            cachedName
+                ?: currentUser?.displayName?.takeIf { it.isNotBlank() }
+                ?: "User"
+        )
+    }
+
+    LaunchedEffect(uid) {
+        if (!isPreview && uid != null) {
+            runCatching {
+                FirebaseDatabase.getInstance()
+                    .getReference("users")
+                    .child(uid)
+                    .get()
+                    .addOnSuccessListener { snapshot ->
+                        val fullName = snapshot.getValue(UserModel::class.java)
+                            ?.fullName
+                            ?.trim()
+                            ?.takeIf { it.isNotEmpty() }
+                        if (fullName != null) {
+                            userName = fullName
+                            prefs?.edit()
+                                ?.putString("saved_uid", uid)
+                                ?.putString("user_full_name", fullName)
+                                ?.apply()
+                        }
+                    }
+            }
+        }
+    }
 
     var selectedTab by remember { mutableStateOf(HomeTab.Home) }
     var searching by remember { mutableStateOf("") }
@@ -167,7 +221,7 @@ fun HomePage() {
         )
 
         Text(
-            "Welcome, User",
+            "Welcome, $userName",
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(bottom = 10.dp)
