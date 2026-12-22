@@ -85,7 +85,7 @@ class SavedStoriesActivity : ComponentActivity() {
 
 // ── Main screen composable ─────────────────────────────────────────────────
 @Composable
-fun SavedStoriesScreen() {
+fun SavedStoriesScreen(showBottomBar: Boolean = true) {
     val sampleStories = listOf(
         SavedStory(
             imageRes = R.drawable.story_old_stone_mill,
@@ -103,14 +103,14 @@ fun SavedStoriesScreen() {
         )
     )
 
-    SavedStoriesContent(stories = sampleStories)
+    SavedStoriesContent(stories = sampleStories, showBottomBar = showBottomBar)
 }
 
 @Composable
-fun SavedStoriesContent(stories: List<SavedStory>) {
+fun SavedStoriesContent(stories: List<SavedStory>, showBottomBar: Boolean = true) {
     Scaffold(
         containerColor = ScreenBackground,
-        bottomBar = { SavedStoriesBottomBar() }
+        bottomBar = { if (showBottomBar) SavedStoriesBottomBar() }
     ) { innerPadding ->
         Column(
             modifier = Modifier

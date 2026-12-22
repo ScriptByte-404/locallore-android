@@ -1,6 +1,8 @@
 package com.example.locallore.view
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -58,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.locallore.R
 import com.example.locallore.model.UserModel
+import com.example.locallore.view.profile.ProfileScreen
 import com.example.locallore.view.search.SearchRoute
 import com.example.locallore.view.theme.ForestGreen
 import com.example.locallore.view.theme.BackgroundColor
@@ -86,11 +89,12 @@ class HomePageActivity : ComponentActivity() {
     }
 }
 
-private enum class HomeTab { Home, Search }
+private enum class HomeTab { Home, Search, Map, Saved, Profile }
 
 @Composable
 fun HomePage() {
     val context = LocalContext.current
+    val activity = context as? Activity
     val isPreview = LocalInspectionMode.current
 
     val currentUser = remember(isPreview) {
@@ -107,6 +111,13 @@ fun HomePage() {
             null
         }
     }
+    val cachedRole = remember(uid, prefs) {
+        if (uid != null && prefs?.getString("saved_uid", null) == uid) {
+            prefs.getString("user_role", null)?.takeIf { it.isNotBlank() }
+        } else {
+            null
+        }
+    }
 
     var userName by remember(uid) {
         mutableStateOf(
@@ -114,6 +125,9 @@ fun HomePage() {
                 ?: currentUser?.displayName?.takeIf { it.isNotBlank() }
                 ?: "User"
         )
+    }
+    var userRole by remember(uid) {
+        mutableStateOf(cachedRole ?: "Contributor")
     }
 
     LaunchedEffect(uid) {
@@ -124,16 +138,18 @@ fun HomePage() {
                     .child(uid)
                     .get()
                     .addOnSuccessListener { snapshot ->
-                        val fullName = snapshot.getValue(UserModel::class.java)
-                            ?.fullName
-                            ?.trim()
-                            ?.takeIf { it.isNotEmpty() }
-                        if (fullName != null) {
-                            userName = fullName
-                            prefs?.edit()
-                                ?.putString("saved_uid", uid)
-                                ?.putString("user_full_name", fullName)
-                                ?.apply()
+                        val model = snapshot.getValue(UserModel::class.java)
+                        val fullName = model?.fullName?.trim()?.takeIf { it.isNotEmpty() }
+                        val role = model?.role?.trim()?.takeIf { it.isNotEmpty() }
+                        if (fullName != null) userName = fullName
+                        if (role != null) userRole = role
+                        if (fullName != null || role != null) {
+                            prefs?.edit()?.apply {
+                                putString("saved_uid", uid)
+                                if (fullName != null) putString("user_full_name", fullName)
+                                if (role != null) putString("user_role", role)
+                                apply()
+                            }
                         }
                     }
             }
@@ -176,19 +192,22 @@ fun HomePage() {
                         HomeBottomNavItem(
                             iconRes = R.drawable.baseline_map_24,
                             label = "Map",
-                            onClick = { /*TODO*/ },
+                            selected = selectedTab == HomeTab.Map,
+                            onClick = { selectedTab = HomeTab.Map },
                             modifier = Modifier.weight(1f)
                         )
                         HomeBottomNavItem(
                             iconRes = R.drawable.baseline_bookmark_24,
                             label = "Saved",
-                            onClick = { /*TODO*/ },
+                            selected = selectedTab == HomeTab.Saved,
+                            onClick = { selectedTab = HomeTab.Saved },
                             modifier = Modifier.weight(1f)
                         )
                         HomeBottomNavItem(
                             iconRes = R.drawable.profile,
                             label = "Profile",
-                            onClick = { /*TODO*/ },
+                            selected = selectedTab == HomeTab.Profile,
+                            onClick = { selectedTab = HomeTab.Profile },
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -333,7 +352,7 @@ fun HomePage() {
             )
 
             Button(
-                onClick = { /*TODO*/ },
+                onClick = { selectedTab = HomeTab.Saved },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.Transparent,
                 )
@@ -374,6 +393,41 @@ fun HomePage() {
                     },
                     onFiltersClick = {
                         Toast.makeText(context, "Use the type and distance chips above", Toast.LENGTH_SHORT).show()
+                    }
+                )
+
+                HomeTab.Map -> MapScreen(
+                    onOpenStory = { story ->
+                        Toast.makeText(context, "Open story: ${story.title}", Toast.LENGTH_SHORT).show()
+                    }
+                )
+
+                HomeTab.Saved -> SavedStoriesScreen(showBottomBar = false)
+
+                HomeTab.Profile -> ProfileScreen(
+                    name = userName,
+                    role = userRole,
+                    showBottomBar = false,
+                    onMySubmissions = {
+                        context.startActivity(Intent(context, MySubmissionsActivity::class.java))
+                    },
+                    onSavedStories = { selectedTab = HomeTab.Saved },
+                    onSettings = {
+                        Toast.makeText(context, "Settings coming soon", Toast.LENGTH_SHORT).show()
+                    },
+                    onLogout = {
+                        if (!isPreview) {
+                            runCatching { FirebaseAuth.getInstance().signOut() }
+                            prefs?.edit()
+                                ?.putBoolean("remember_me", false)
+                                ?.remove("saved_email")
+                                ?.remove("saved_uid")
+                                ?.remove("user_full_name")
+                                ?.remove("user_role")
+                                ?.apply()
+                        }
+                        context.startActivity(Intent(context, LoginActivity::class.java))
+                        activity?.finish()
                     }
                 )
             }

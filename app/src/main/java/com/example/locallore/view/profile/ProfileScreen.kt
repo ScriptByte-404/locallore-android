@@ -36,6 +36,7 @@ fun ProfileScreen(
     saved: Int = 2,
     comments: Int = 12,
     @DrawableRes avatarRes: Int? = null,
+    showBottomBar: Boolean = true,
     onMySubmissions: () -> Unit = {},
     onSavedStories: () -> Unit = {},
     onSettings: () -> Unit = {},
@@ -44,7 +45,7 @@ fun ProfileScreen(
 ) {
     Scaffold(
         containerColor = LL.Cream,
-        bottomBar = { LocalLoreBottomBar(BottomTab.Profile, onTabSelected) }
+        bottomBar = { if (showBottomBar) LocalLoreBottomBar(BottomTab.Profile, onTabSelected) }
     ) { padding ->
         Column(
             modifier = Modifier
