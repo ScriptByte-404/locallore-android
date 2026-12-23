@@ -8,8 +8,10 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -61,6 +63,7 @@ import androidx.compose.ui.unit.sp
 import com.example.locallore.R
 import com.example.locallore.model.UserModel
 import com.example.locallore.view.profile.ProfileScreen
+import com.example.locallore.view.profile.SettingsActivity
 import com.example.locallore.view.search.SearchRoute
 import com.example.locallore.view.theme.ForestGreen
 import com.example.locallore.view.theme.BackgroundColor
@@ -154,6 +157,23 @@ fun HomePage() {
                     }
             }
         }
+    }
+
+    val settingsPrefs = remember(context, isPreview) {
+        if (isPreview) null else context.getSharedPreferences("locallore_settings", Context.MODE_PRIVATE)
+    }
+    var mapTerrain by remember {
+        mutableStateOf(settingsPrefs?.getBoolean("map_terrain", false) ?: false)
+    }
+
+    val settingsLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        if (uid != null && prefs?.getString("saved_uid", null) == uid) {
+            prefs.getString("user_full_name", null)?.takeIf { it.isNotBlank() }?.let { userName = it }
+            prefs.getString("user_role", null)?.takeIf { it.isNotBlank() }?.let { userRole = it }
+        }
+        mapTerrain = settingsPrefs?.getBoolean("map_terrain", false) ?: false
     }
 
     var selectedTab by remember { mutableStateOf(HomeTab.Home) }
@@ -398,6 +418,7 @@ fun HomePage() {
 
                 HomeTab.Map -> MapScreen(
                     stories = emptyList(),
+                    initialTerrain = mapTerrain,
                     onOpenStory = { story ->
                         Toast.makeText(context, "Open story: ${story.title}", Toast.LENGTH_SHORT).show()
                     }
@@ -420,7 +441,11 @@ fun HomePage() {
                     },
                     onSavedStories = { selectedTab = HomeTab.Saved },
                     onSettings = {
-                        Toast.makeText(context, "Settings coming soon", Toast.LENGTH_SHORT).show()
+                        val intent = Intent(context, SettingsActivity::class.java).apply {
+                            putExtra(SettingsActivity.EXTRA_USER_NAME, userName)
+                            putExtra(SettingsActivity.EXTRA_USER_ROLE, userRole)
+                        }
+                        settingsLauncher.launch(intent)
                     },
                     onLogout = {
                         if (!isPreview) {

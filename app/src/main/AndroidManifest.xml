@@ -49,6 +49,7 @@
         <activity android:name=".view.SubmitStoryActivity" android:exported="false" />
         <activity android:name=".view.PendingConfirmationActivity" android:exported="false" />
         <activity android:name=".view.MySubmissionsActivity" android:exported="false" />
+        <activity android:name=".view.profile.SettingsActivity" android:exported="false" />
 
     </application>
 

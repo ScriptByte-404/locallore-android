@@ -230,7 +230,8 @@ fun MapScreen(
     stories: List<StoryPin> = sampleStories,
     bottomBarPadding: Dp = 0.dp,
     onOpenStory: (StoryPin) -> Unit = {},
-    initialSelected: StoryPin? = null // only used by the preview, leave as null in the app
+    initialSelected: StoryPin? = null, // only used by the preview, leave as null in the app
+    initialTerrain: Boolean = false
 ) {
     val context = LocalContext.current
     val focusManager = LocalFocusManager.current
@@ -241,7 +242,7 @@ fun MapScreen(
     var selectedChip by remember { mutableStateOf(chips.first()) }
     var selected by remember { mutableStateOf(initialSelected) }
     var lastSelected by remember { mutableStateOf<StoryPin?>(null) }
-    var terrain by remember { mutableStateOf(false) }
+    var terrain by remember(initialTerrain) { mutableStateOf(initialTerrain) }
 
     // ----- Location permission -----
     var hasLocationPermission by remember {
