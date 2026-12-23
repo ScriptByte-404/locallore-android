@@ -89,6 +89,10 @@ class LoginActivity : ComponentActivity() {
         setContent {
             LocalLOreTheme {
                 LoginScreen(
+                    onForgotPasswordClick = {
+                        val intent = Intent(this, ForgotPasswordActivity::class.java)
+                        startActivity(intent)
+                    },
                     onSignUpClick = {
                         val intent = Intent(this, RegistrationActivity::class.java)
                         startActivity(intent)

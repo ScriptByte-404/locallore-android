@@ -36,6 +36,7 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity android:name=".view.RegistrationActivity" android:exported="false" />
+        <activity android:name=".view.ForgotPasswordActivity" android:exported="false" />
         <activity android:name=".view.MainActivity" android:exported="false" />
         <activity android:name=".view.HomePageActivity" android:exported="false" />
         <activity android:name=".view.AdminDashboardActivity" android:exported="false" />
@@ -43,7 +44,6 @@
         <activity android:name=".view.StoryDetailsActivity" android:exported="false" />
         <activity android:name=".view.StoryRejectReasonActivity" android:exported="false" />
         <activity android:name=".view.CommentActivity" android:exported="false" />
-
         <activity android:name=".view.SavedStoriesActivity" android:exported="false" />
         <activity android:name=".view.SavedEmptyActivity" android:exported="false" />
         <activity android:name=".view.SubmitStoryActivity" android:exported="false" />
