@@ -87,11 +87,13 @@ class RegistrationActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            RegisterScreen(
-                onLoginClick = {
-                    finish()
-                }
-            )
+            LocalLOreTheme {
+                RegisterScreen(
+                    onLoginClick = {
+                        finish()
+                    }
+                )
+            }
         }
     }
 }
@@ -116,8 +118,8 @@ fun RegisterScreen(
         }
     }
 ) {
-    var fullName by remember { mutableStateOf("Claire Bennett") }
-    var email by remember { mutableStateOf("claire.bennett@example.org") }
+    var fullName by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var selectedRole by remember { mutableStateOf("Contributor") }
@@ -254,6 +256,13 @@ fun RegisterScreen(
                     value = fullName,
                     onValueChange = { fullName = it },
                     modifier = Modifier.fillMaxWidth(),
+                    placeholder = {
+                        Text(
+                            text = "Enter your full name",
+                            color = SubtitleGray,
+                            fontSize = 14.sp
+                        )
+                    },
                     shape = RoundedCornerShape(12.dp),
                     leadingIcon = {
                         Icon(
@@ -296,6 +305,13 @@ fun RegisterScreen(
                     value = email,
                     onValueChange = { email = it },
                     modifier = Modifier.fillMaxWidth(),
+                    placeholder = {
+                        Text(
+                            text = "Enter your email",
+                            color = SubtitleGray,
+                            fontSize = 14.sp
+                        )
+                    },
                     shape = RoundedCornerShape(12.dp),
                     leadingIcon = {
                         Icon(
@@ -421,27 +437,38 @@ fun RegisterScreen(
 
                 // Create Account Button
                 Button(
-                    onClick = {  userViewModel.register(fullName,email, password,selectedRole) { success, message, userId ->
-                        if (success) {
-                            val model = UserModel(
-                                fullName = fullName,
-                                id = userId,
-                                email = email,
-                                role = selectedRole
-
-                            )
-                            userViewModel.addUserToDatabase(userId, model) { success, message ->
-                                if (success) {
-                                    activity?.finish()
-                                } else {
-                                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-                                }
-                            }
-                        } else {
-                            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-
+                    onClick = {
+                        val trimmedName = fullName.trim()
+                        val trimmedEmail = email.trim()
+                        if (trimmedName.isEmpty() || trimmedEmail.isEmpty() || password.isEmpty()) {
+                            Toast.makeText(context, "Please fill in all fields", Toast.LENGTH_SHORT).show()
+                            return@Button
                         }
-                    } },
+                        if (password.length < 8) {
+                            Toast.makeText(context, "Password must be at least 8 characters", Toast.LENGTH_SHORT).show()
+                            return@Button
+                        }
+                        userViewModel.register(trimmedName, trimmedEmail, password, selectedRole) { success, message, userId ->
+                            if (success) {
+                                val model = UserModel(
+                                    fullName = trimmedName,
+                                    id = userId,
+                                    email = trimmedEmail,
+                                    role = selectedRole
+                                )
+                                userViewModel.addUserToDatabase(userId, model) { dbSuccess, dbMessage ->
+                                    if (dbSuccess) {
+                                        Toast.makeText(context, "Account created! Please log in.", Toast.LENGTH_SHORT).show()
+                                        activity?.finish()
+                                    } else {
+                                        Toast.makeText(context, dbMessage, Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            } else {
+                                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp),
