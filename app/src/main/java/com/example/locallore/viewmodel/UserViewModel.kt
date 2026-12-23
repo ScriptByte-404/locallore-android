@@ -27,12 +27,12 @@ class UserViewModel(val userrepo: UserRepo) : ViewModel() {
     }
 
     fun register(
-        fullName: String,email: String, password: String,role: String,
+        fullName: String, email: String, password: String, role: String,
         callback: (Boolean, String, String) -> Unit
     ) {
         _loading.postValue(true)
         try {
-            userrepo.register(fullName,email, password,role) { success, msg, userID ->
+            userrepo.register(fullName, email, password, role) { success, msg, userID ->
                 callback(success, msg, userID)
             }
         } finally {
@@ -118,6 +118,17 @@ class UserViewModel(val userrepo: UserRepo) : ViewModel() {
         email: String,
         callback: (Boolean, String) -> Unit
     ) {
+        _loading.postValue(true)
 
+        try {
+            userrepo.forgotPassword(email) { success, message ->
+                _loading.postValue(false)
+                callback(success, message)
+            }
+        } catch (e: Exception) {
+            _loading.postValue(false)
+            callback(false, e.message ?: "Something went wrong")
+        }
     }
+
 }
