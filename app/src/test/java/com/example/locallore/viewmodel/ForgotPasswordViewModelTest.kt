@@ -19,12 +19,18 @@ class ForgotPasswordViewModelTest {
 
         var resetSuccess = true
         var resetMessage = ""
+        var deferCallback = false
+        var pendingCallback: ((Boolean, String) -> Unit)? = null
 
         override fun forgotPassword(
             email: String,
             callback: (Boolean, String) -> Unit
         ) {
-            callback(resetSuccess, resetMessage)
+            if (deferCallback) {
+                pendingCallback = callback
+            } else {
+                callback(resetSuccess, resetMessage)
+            }
         }
 
         override fun login(
@@ -99,5 +105,21 @@ class ForgotPasswordViewModelTest {
             assertFalse(success)
             assertEquals("Email not found", message)
         }
+    }
+
+    @Test
+    fun forgotPassword_updatesLoadingState() {
+        val repository = FakeUserRepo()
+        repository.deferCallback = true
+
+        val viewModel = UserViewModel(repository)
+
+        viewModel.forgetPassword("student@example.com") { _, _ -> }
+
+        assertTrue(viewModel.loading.value == true)
+
+        repository.pendingCallback?.invoke(true, "Reset link sent")
+
+        assertFalse(viewModel.loading.value == true)
     }
 }
