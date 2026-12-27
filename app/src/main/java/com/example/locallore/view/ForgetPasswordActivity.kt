@@ -27,17 +27,20 @@ class ForgotPasswordActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { ForgotPasswordScreen() }
+        setContent { ForgotPasswordScreen(onBack = { finish() }) }
     }
 }
 
 @Composable
-fun ForgotPasswordScreen() {
+fun ForgotPasswordScreen(onBack: () -> Unit = {}) {
     Scaffold(containerColor = WarmBeige) { padding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+            }
             Text("Forgot password?", fontSize = 24.sp, fontWeight = FontWeight.Bold)
             Text("Enter your email and we will send you a reset link.", color = Color.Gray)
             OutlinedTextField(
