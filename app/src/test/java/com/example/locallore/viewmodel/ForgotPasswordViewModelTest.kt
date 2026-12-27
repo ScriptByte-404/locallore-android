@@ -19,6 +19,7 @@ class ForgotPasswordViewModelTest {
 
         var resetSuccess = true
         var resetMessage = ""
+        var receivedEmail = ""
         var deferCallback = false
         var pendingCallback: ((Boolean, String) -> Unit)? = null
         var shouldThrowException = false
@@ -27,6 +28,8 @@ class ForgotPasswordViewModelTest {
             email: String,
             callback: (Boolean, String) -> Unit
         ) {
+            receivedEmail = email
+
             if (shouldThrowException) {
                 throw IllegalStateException("Network unavailable")
             }
@@ -110,6 +113,17 @@ class ForgotPasswordViewModelTest {
             assertFalse(success)
             assertEquals("Email not found", message)
         }
+    }
+
+    @Test
+    fun forgotPassword_passesCorrectEmailToRepository() {
+        val repository = FakeUserRepo()
+        val viewModel = UserViewModel(repository)
+        val email = "student@example.com"
+
+        viewModel.forgetPassword(email) { _, _ -> }
+
+        assertEquals(email, repository.receivedEmail)
     }
 
     @Test
