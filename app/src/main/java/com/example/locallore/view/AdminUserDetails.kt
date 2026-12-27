@@ -56,6 +56,12 @@ fun AdminUserDetailsScreen() {
         UserModel("2", "Jane Smith", "jane@example.com", "Contributor")
     )
 
+    var query by remember { mutableStateOf("") }
+    val visibleUsers = users.filter {
+        it.fullName.contains(query.trim(), ignoreCase = true) ||
+                it.email.contains(query.trim(), ignoreCase = true)
+    }
+
     Scaffold(
         containerColor = WarmBeige,
         bottomBar = {
