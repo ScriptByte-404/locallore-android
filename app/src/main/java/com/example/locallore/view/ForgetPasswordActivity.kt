@@ -31,8 +31,10 @@ class ForgotPasswordActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val viewModel = remember { UserViewModel(UserRepoImpl()) }
+            val loading by viewModel.loading.observeAsState(false)
             ForgotPasswordScreen(
                 onBack = { finish() },
+                isSending = loading,
                 onSend = { email, result -> viewModel.forgetPassword(email, result) }
             )
         }
@@ -42,9 +44,9 @@ class ForgotPasswordActivity : ComponentActivity() {
 @Composable
 fun ForgotPasswordScreen(
     onBack: () -> Unit = {},
+    isSending: Boolean = false,
     onSend: (String, (Boolean, String) -> Unit) -> Unit = { _, _ -> }
 ) {
-
     var email by remember { mutableStateOf("") }
     var error by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
@@ -84,8 +86,15 @@ fun ForgotPasswordScreen(
                     }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = ForestGreen),
-                modifier = Modifier.fillMaxWidth()
-            ) { Text("Send reset link") }
+                modifier = Modifier.fillMaxWidth(),
+                enabled = !isSending
+            ) {
+                Text(if (isSending) "Sending..." else "Send reset link")
+            }
+
+            if (message.isNotEmpty()) {
+                Text(message, color = ForestGreen)
+            }
         }
     }
 }
