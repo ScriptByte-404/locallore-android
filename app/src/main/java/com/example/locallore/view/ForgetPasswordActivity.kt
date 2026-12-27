@@ -33,6 +33,9 @@ class ForgotPasswordActivity : ComponentActivity() {
 
 @Composable
 fun ForgotPasswordScreen(onBack: () -> Unit = {}) {
+
+    var email by remember { mutableStateOf("") }
+    
     Scaffold(containerColor = WarmBeige) { padding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
