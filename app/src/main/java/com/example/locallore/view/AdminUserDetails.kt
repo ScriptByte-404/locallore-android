@@ -109,6 +109,10 @@ fun AdminUserDetailsScreen() {
                 }
             }
 
+            if (visibleUsers.isEmpty()) {
+                item { Text("No users found", color = Color.Gray) }
+            }
+
             items(users) { user ->
                 UserCard(user.fullName, user.email, user.role)
             }
