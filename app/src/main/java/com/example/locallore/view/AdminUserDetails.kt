@@ -56,10 +56,13 @@ fun AdminUserDetailsScreen() {
         UserModel("2", "Jane Smith", "jane@example.com", "Contributor")
     )
 
+    var roleFilter by remember { mutableStateOf("All") }
+
     var query by remember { mutableStateOf("") }
     val visibleUsers = users.filter {
-        it.fullName.contains(query.trim(), ignoreCase = true) ||
-                it.email.contains(query.trim(), ignoreCase = true)
+        (roleFilter == "All" || it.role.equals(roleFilter, ignoreCase = true)) &&
+                (it.fullName.contains(query.trim(), ignoreCase = true) ||
+                        it.email.contains(query.trim(), ignoreCase = true))
     }
 
     Scaffold(
@@ -97,7 +100,11 @@ fun AdminUserDetailsScreen() {
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("All", "Reader", "Contributor").forEach { role ->
-                        FilterChip(selected = role == "All", onClick = {}, label = { Text(role) })
+                        FilterChip(
+                            selected = roleFilter == role,
+                            onClick = { roleFilter = role },
+                            label = { Text(role) }
+                        )
                     }
                 }
             }
