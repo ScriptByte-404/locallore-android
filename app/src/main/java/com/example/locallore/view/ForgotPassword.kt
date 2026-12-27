@@ -1,7 +1,6 @@
 package com.example.locallore.view
 
 import android.util.Patterns
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -32,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -45,6 +43,8 @@ import com.example.locallore.view.theme.LocalLOreTheme
 private val ForgotDarkGreen = Color(0xFF1B4D3E)
 private val ForgotCream = Color(0xFFF8F5EE)
 private val ForgotGray = Color(0xFF6E7874)
+private val ForgotSuccessGreen = Color(0xFF247A45)
+private val ForgotErrorRed = Color(0xFFD32F2F)
 
 class ForgotPasswordActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
@@ -68,11 +68,11 @@ fun ForgotPasswordScreen(
         UserViewModel(UserRepoImpl())
     }
 ) {
-    val context = LocalContext.current
-
     var email by remember { mutableStateOf("") }
     var isSending by remember { mutableStateOf(false) }
     var emailError by remember { mutableStateOf<String?>(null) }
+    var statusMessage by remember { mutableStateOf<String?>(null) }
+    var isStatusSuccess by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -104,6 +104,7 @@ fun ForgotPasswordScreen(
             onValueChange = {
                 email = it
                 emailError = null
+                statusMessage = null
             },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
@@ -119,7 +120,7 @@ fun ForgotPasswordScreen(
                 emailError?.let { error ->
                     Text(
                         text = error,
-                        color = Color.Red
+                        color = ForgotErrorRed
                     )
                 }
             },
@@ -131,8 +132,8 @@ fun ForgotPasswordScreen(
                 focusedBorderColor = ForgotDarkGreen,
                 focusedTextColor = ForgotDarkGreen,
                 unfocusedTextColor = ForgotDarkGreen,
-                errorBorderColor = Color.Red,
-                errorSupportingTextColor = Color.Red
+                errorBorderColor = ForgotErrorRed,
+                errorSupportingTextColor = ForgotErrorRed
             )
         )
 
@@ -140,7 +141,10 @@ fun ForgotPasswordScreen(
 
         Button(
             onClick = {
+                if (isSending) return@Button
+
                 val trimmedEmail = email.trim()
+                statusMessage = null
 
                 if (trimmedEmail.isEmpty()) {
                     emailError = "Please enter your email address"
@@ -150,14 +154,10 @@ fun ForgotPasswordScreen(
                     emailError = null
                     isSending = true
 
-                    userViewModel.forgetPassword(trimmedEmail) { _, message ->
+                    userViewModel.forgetPassword(trimmedEmail) { success, message ->
                         isSending = false
-
-                        Toast.makeText(
-                            context,
-                            message,
-                            Toast.LENGTH_LONG
-                        ).show()
+                        isStatusSuccess = success
+                        statusMessage = message
                     }
                 }
             },
@@ -178,9 +178,27 @@ fun ForgotPasswordScreen(
             )
         }
 
+        statusMessage?.let { message ->
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(
+                text = message,
+                color = if (isStatusSuccess) {
+                    ForgotSuccessGreen
+                } else {
+                    ForgotErrorRed
+                },
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium
+            )
+        }
+
         Spacer(modifier = Modifier.height(16.dp))
 
-        TextButton(onClick = onBackToLogin) {
+        TextButton(
+            onClick = onBackToLogin,
+            enabled = !isSending
+        ) {
             Text(
                 text = "Back to Login",
                 color = ForgotDarkGreen,
