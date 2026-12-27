@@ -21,11 +21,16 @@ class ForgotPasswordViewModelTest {
         var resetMessage = ""
         var deferCallback = false
         var pendingCallback: ((Boolean, String) -> Unit)? = null
+        var shouldThrowException = false
 
         override fun forgotPassword(
             email: String,
             callback: (Boolean, String) -> Unit
         ) {
+            if (shouldThrowException) {
+                throw IllegalStateException("Network unavailable")
+            }
+
             if (deferCallback) {
                 pendingCallback = callback
             } else {
@@ -119,6 +124,21 @@ class ForgotPasswordViewModelTest {
         assertTrue(viewModel.loading.value == true)
 
         repository.pendingCallback?.invoke(true, "Reset link sent")
+
+        assertFalse(viewModel.loading.value == true)
+    }
+
+    @Test
+    fun forgotPassword_repositoryException_returnsErrorAndStopsLoading() {
+        val repository = FakeUserRepo()
+        repository.shouldThrowException = true
+
+        val viewModel = UserViewModel(repository)
+
+        viewModel.forgetPassword("student@example.com") { success, message ->
+            assertFalse(success)
+            assertEquals("Network unavailable", message)
+        }
 
         assertFalse(viewModel.loading.value == true)
     }

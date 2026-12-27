@@ -1,4 +1,3 @@
-
 # LocalLore - Forgot Password Test Results
 
 ## Feature
@@ -14,11 +13,12 @@ Test file: `ForgotPasswordViewModelTest.kt`
 | Successful password reset callback | PASS |
 | Failed password reset callback | PASS |
 | Loading state before and after callback | PASS |
+| Repository exception returns error and stops loading | PASS |
 
 ## Test Summary
 
-- Total automated tests: 3
-- Passed: 3
+- Total automated tests: 4
+- Passed: 4
 - Failed: 0
 - Errors: 0
 - Skipped: 0
@@ -41,4 +41,4 @@ The following have not yet been verified:
 
 ## Conclusion
 
-All three automated ViewModel unit tests passed, covering successful responses, failed responses, and loading state changes.
+All four automated ViewModel unit tests passed, covering successful responses, failed responses, loading state changes, and repository exception handling.
