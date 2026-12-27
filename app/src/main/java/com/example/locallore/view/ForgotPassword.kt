@@ -141,6 +141,19 @@ fun ForgotPasswordScreen(
                     contentDescription = "Email"
                 )
             },
+            trailingIcon = {
+                if (email.isNotEmpty()) {
+                    TextButton(
+                        onClick = {
+                            email = ""
+                            emailError = null
+                            statusMessage = null
+                        }
+                    ) {
+                        Text("Clear")
+                    }
+                }
+            },
             supportingText = {
                 emailError?.let { error ->
                     Text(
