@@ -114,6 +114,13 @@ class UserViewModel(val userrepo: UserRepo) : ViewModel() {
         email: String,
         callback: (Boolean, String) -> Unit
     ) {
-
+        _loading.postValue(true)
+        try {
+            userrepo.forgotPassword(email) { success, msg ->
+                callback(success, msg)
+            }
+        } finally {
+            _loading.postValue(false)
+        }
     }
 }
