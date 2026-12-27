@@ -23,12 +23,17 @@ class ForgotPasswordViewModelTest {
         var deferCallback = false
         var pendingCallback: ((Boolean, String) -> Unit)? = null
         var shouldThrowException = false
+        var throwExceptionWithoutMessage = false
 
         override fun forgotPassword(
             email: String,
             callback: (Boolean, String) -> Unit
         ) {
             receivedEmail = email
+
+            if (throwExceptionWithoutMessage) {
+                throw IllegalStateException()
+            }
 
             if (shouldThrowException) {
                 throw IllegalStateException("Network unavailable")
@@ -152,6 +157,21 @@ class ForgotPasswordViewModelTest {
         viewModel.forgetPassword("student@example.com") { success, message ->
             assertFalse(success)
             assertEquals("Network unavailable", message)
+        }
+
+        assertFalse(viewModel.loading.value == true)
+    }
+
+    @Test
+    fun forgotPassword_exceptionWithoutMessage_returnsFallbackMessage() {
+        val repository = FakeUserRepo()
+        repository.throwExceptionWithoutMessage = true
+
+        val viewModel = UserViewModel(repository)
+
+        viewModel.forgetPassword("student@example.com") { success, message ->
+            assertFalse(success)
+            assertEquals("Something went wrong", message)
         }
 
         assertFalse(viewModel.loading.value == true)
