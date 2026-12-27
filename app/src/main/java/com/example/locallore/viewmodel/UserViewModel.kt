@@ -97,14 +97,10 @@ class UserViewModel(val userrepo: UserRepo) : ViewModel() {
         }
     }
 
-    fun getAllUser(
-    ) {
+    fun getAllUser() {
         _loading.postValue(true)
-        try {
-            userrepo.getAllUsers { success, msg, user ->
-                _allUsers.postValue(user)
-            }
-        } finally {
+        userrepo.getAllUsers { _, _, list ->
+            _allUsers.postValue(list)
             _loading.postValue(false)
         }
     }

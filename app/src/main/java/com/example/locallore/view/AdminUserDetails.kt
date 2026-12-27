@@ -57,6 +57,8 @@ fun AdminUserDetailsScreen() {
 
     val context = LocalContext.current
     val viewModel = remember { UserViewModel(UserRepoImpl()) }
+
+    val loading by viewModel.loading.observeAsState(false)
     val allUsers by viewModel.allUsers.observeAsState()
     val users = allUsers.orEmpty()
     LaunchedEffect(Unit) { viewModel.getAllUser() }
@@ -113,7 +115,9 @@ fun AdminUserDetailsScreen() {
                 }
             }
 
-            if (visibleUsers.isEmpty()) {
+            if (loading) {
+                item { CircularProgressIndicator(color = ForestGreen) }
+            } else if (visibleUsers.isEmpty()) {
                 item { Text("No users found", color = Color.Gray) }
             }
 
