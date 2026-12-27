@@ -1,4 +1,3 @@
-
 package com.example.locallore.view
 
 import android.util.Patterns
@@ -73,6 +72,7 @@ fun ForgotPasswordScreen(
 
     var email by remember { mutableStateOf("") }
     var isSending by remember { mutableStateOf(false) }
+    var emailError by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = Modifier
@@ -101,15 +101,27 @@ fun ForgotPasswordScreen(
 
         OutlinedTextField(
             value = email,
-            onValueChange = { email = it },
+            onValueChange = {
+                email = it
+                emailError = null
+            },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
+            isError = emailError != null,
             label = { Text("Email address") },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Outlined.Email,
                     contentDescription = "Email"
                 )
+            },
+            supportingText = {
+                emailError?.let { error ->
+                    Text(
+                        text = error,
+                        color = Color.Red
+                    )
+                }
             },
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
@@ -118,7 +130,9 @@ fun ForgotPasswordScreen(
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = ForgotDarkGreen,
                 focusedTextColor = ForgotDarkGreen,
-                unfocusedTextColor = ForgotDarkGreen
+                unfocusedTextColor = ForgotDarkGreen,
+                errorBorderColor = Color.Red,
+                errorSupportingTextColor = Color.Red
             )
         )
 
@@ -129,21 +143,14 @@ fun ForgotPasswordScreen(
                 val trimmedEmail = email.trim()
 
                 if (trimmedEmail.isEmpty()) {
-                    Toast.makeText(
-                        context,
-                        "Please enter your email address",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    emailError = "Please enter your email address"
                 } else if (!Patterns.EMAIL_ADDRESS.matcher(trimmedEmail).matches()) {
-                    Toast.makeText(
-                        context,
-                        "Please enter a valid email address",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    emailError = "Please enter a valid email address"
                 } else {
+                    emailError = null
                     isSending = true
 
-                    userViewModel.forgetPassword(trimmedEmail) { success, message ->
+                    userViewModel.forgetPassword(trimmedEmail) { _, message ->
                         isSending = false
 
                         Toast.makeText(
