@@ -2,6 +2,7 @@ package com.example.locallore.view
 
 import android.os.Bundle
 import android.util.Patterns
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -14,6 +15,7 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -35,7 +37,11 @@ class ForgotPasswordActivity : ComponentActivity() {
 fun ForgotPasswordScreen(onBack: () -> Unit = {}) {
 
     var email by remember { mutableStateOf("") }
-    
+    var error by remember { mutableStateOf("") }
+    val context = LocalContext.current
+    val isPreview = LocalInspectionMode.current
+    val viewModel = if (!isPreview) remember { UserViewModel(UserRepoImpl()) } else null
+
     Scaffold(containerColor = WarmBeige) { padding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
@@ -47,14 +53,31 @@ fun ForgotPasswordScreen(onBack: () -> Unit = {}) {
             Text("Forgot password?", fontSize = 24.sp, fontWeight = FontWeight.Bold)
             Text("Enter your email and we will send you a reset link.", color = Color.Gray)
             OutlinedTextField(
-                value = "",
-                onValueChange = {},
+                value = email,
+                onValueChange = { email = it },
                 label = { Text("Email") },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                isError = error.isNotEmpty(),
+                supportingText = { if (error.isNotEmpty()) Text(error) }
             )
             Button(
-                onClick = {},
+                onClick = {
+                    if (Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) {
+                        error = ""
+                        if (viewModel != null) {
+                            viewModel.forgetPassword(email.trim()) { success, msg ->
+                                Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                                if (success) onBack()
+                            }
+                        } else {
+                            Toast.makeText(context, "Reset link sent (Preview)", Toast.LENGTH_SHORT).show()
+                            onBack()
+                        }
+                    } else {
+                        error = "Enter a valid email"
+                    }
+                },
                 colors = ButtonDefaults.buttonColors(containerColor = ForestGreen),
                 modifier = Modifier.fillMaxWidth()
             ) { Text("Send reset link") }
