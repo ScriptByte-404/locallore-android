@@ -43,6 +43,8 @@ class AdminUserDetailsActivity : ComponentActivity() {
 @Composable
 fun AdminUserDetailsScreen() {
 
+    var userToDelete by remember { mutableStateOf<UserModel?>(null) }
+
     var selectedTab by remember { mutableIntStateOf(1) }
     val tabs = listOf(
         "Home" to Icons.Default.Home,
@@ -113,15 +115,31 @@ fun AdminUserDetailsScreen() {
                 item { Text("No users found", color = Color.Gray) }
             }
 
-            items(users) { user ->
-                UserCard(user.fullName, user.email, user.role)
+            items(visibleUsers)  { user ->
+                UserCard(user.fullName, user.email, user.role, onDelete = { userToDelete = user })
             }
         }
+    }
+
+    userToDelete?.let { user ->
+        AlertDialog(
+            onDismissRequest = { userToDelete = null },
+            title = { Text("Delete user?") },
+            text = { Text("This removes ${user.fullName}'s profile.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    userToDelete = null
+                }) { Text("Delete", color = Color.Red) }
+            },
+            dismissButton = {
+                TextButton(onClick = { userToDelete = null }) { Text("Cancel") }
+            }
+        )
     }
 }
 
 @Composable
-fun UserCard(name: String, email: String, role: String) {
+fun UserCard(name: String, email: String, role: String, onDelete: () -> Unit) {
     Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(12.dp),
@@ -136,6 +154,9 @@ fun UserCard(name: String, email: String, role: String) {
                 Text(name, fontWeight = FontWeight.Bold)
                 Text(email, color = Color.Gray)
                 Text(role, color = ForestGreen)
+            }
+            IconButton(onClick = onDelete) {
+                Icon(Icons.Default.Delete, "Delete user", tint = Color.Red)
             }
         }
     }
