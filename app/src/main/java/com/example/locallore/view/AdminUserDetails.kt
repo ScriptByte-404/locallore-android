@@ -43,6 +43,8 @@ class AdminUserDetailsActivity : ComponentActivity() {
 @Composable
 fun AdminUserDetailsScreen() {
 
+    var selectedUser by remember { mutableStateOf<UserModel?>(null) }
+
     var userToDelete by remember { mutableStateOf<UserModel?>(null) }
 
     var selectedTab by remember { mutableIntStateOf(1) }
@@ -116,7 +118,11 @@ fun AdminUserDetailsScreen() {
             }
 
             items(visibleUsers)  { user ->
-                UserCard(user.fullName, user.email, user.role, onDelete = { userToDelete = user })
+                UserCard(
+                    user.fullName, user.email, user.role,
+                    onDelete = { userToDelete = user },
+                    onClick = { selectedUser = user }
+                )
             }
         }
     }
@@ -136,11 +142,23 @@ fun AdminUserDetailsScreen() {
             }
         )
     }
+
+    selectedUser?.let { user ->
+        AlertDialog(
+            onDismissRequest = { selectedUser = null },
+            title = { Text(user.fullName) },
+            text = { Text("Email: ${user.email}\nRole: ${user.role}\nID: ${user.id}") },
+            confirmButton = {
+                TextButton(onClick = { selectedUser = null }) { Text("Close") }
+            }
+        )
+    }
+
 }
 
 @Composable
-fun UserCard(name: String, email: String, role: String, onDelete: () -> Unit) {
-    Card(colors = CardDefaults.cardColors(containerColor = Color.White)) {
+fun UserCard(name: String, email: String, role: String, onClick: () -> Unit, onDelete: () -> Unit) {
+    Card(onClick = onClick, colors = CardDefaults.cardColors(containerColor = Color.White)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
