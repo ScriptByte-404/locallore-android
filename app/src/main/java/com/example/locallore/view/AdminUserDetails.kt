@@ -74,6 +74,23 @@ fun AdminUserDetailsScreen() {
             item {
                 Text("User Details", fontSize = 24.sp, fontWeight = FontWeight.Bold)
             }
+
+            item {
+                OutlinedTextField(
+                    value = "",
+                    onValueChange = {},
+                    placeholder = { Text("Search by name or email") },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("All", "Reader", "Contributor").forEach { role ->
+                        FilterChip(selected = role == "All", onClick = {}, label = { Text(role) })
+                    }
+                }
+            }
+            
             item { UserCard("John Doe", "john@example.com", "Reader") }
             item { UserCard("Jane Smith", "jane@example.com", "Contributor") }
         }
