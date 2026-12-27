@@ -51,6 +51,11 @@ fun AdminUserDetailsScreen() {
         "Profile" to Icons.Default.Person
     )
 
+    val users = listOf(
+        UserModel("1", "John Doe", "john@example.com", "Reader"),
+        UserModel("2", "Jane Smith", "jane@example.com", "Contributor")
+    )
+
     Scaffold(
         containerColor = WarmBeige,
         bottomBar = {
@@ -90,9 +95,10 @@ fun AdminUserDetailsScreen() {
                     }
                 }
             }
-            
-            item { UserCard("John Doe", "john@example.com", "Reader") }
-            item { UserCard("Jane Smith", "jane@example.com", "Contributor") }
+
+            items(users) { user ->
+                UserCard(user.fullName, user.email, user.role)
+            }
         }
     }
 }
