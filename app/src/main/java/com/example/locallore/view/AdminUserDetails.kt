@@ -42,7 +42,30 @@ class AdminUserDetailsActivity : ComponentActivity() {
 
 @Composable
 fun AdminUserDetailsScreen() {
-    Scaffold(containerColor = WarmBeige) { padding ->
+
+    var selectedTab by remember { mutableIntStateOf(1) }
+    val tabs = listOf(
+        "Home" to Icons.Default.Home,
+        "Users" to Icons.Default.Search,
+        "Review" to Icons.Default.Reviews,
+        "Profile" to Icons.Default.Person
+    )
+
+    Scaffold(
+        containerColor = WarmBeige,
+        bottomBar = {
+            NavigationBar(containerColor = WarmBeige) {
+                tabs.forEachIndexed { index, (label, icon) ->
+                    NavigationBarItem(
+                        selected = selectedTab == index,
+                        onClick = { selectedTab = index },
+                        icon = { Icon(icon, contentDescription = label) },
+                        label = { Text(label) }
+                    )
+                }
+            }
+        }
+    ) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
