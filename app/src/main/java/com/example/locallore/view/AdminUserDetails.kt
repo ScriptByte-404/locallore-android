@@ -55,11 +55,11 @@ fun AdminUserDetailsScreen() {
         "Profile" to Icons.Default.Person
     )
 
-    val users = listOf(
-        UserModel("1", "John Doe", "john@example.com", "Reader"),
-        UserModel("2", "Jane Smith", "jane@example.com", "Contributor")
-    )
-
+    val context = LocalContext.current
+    val viewModel = remember { UserViewModel(UserRepoImpl()) }
+    val allUsers by viewModel.allUsers.observeAsState()
+    val users = allUsers.orEmpty()
+    LaunchedEffect(Unit) { viewModel.getAllUser() }
     var roleFilter by remember { mutableStateOf("All") }
 
     var query by remember { mutableStateOf("") }
@@ -134,6 +134,9 @@ fun AdminUserDetailsScreen() {
             text = { Text("This removes ${user.fullName}'s profile.") },
             confirmButton = {
                 TextButton(onClick = {
+                    viewModel.deleteUser(user.id) { _, msg ->
+                        Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                    }
                     userToDelete = null
                 }) { Text("Delete", color = Color.Red) }
             },
