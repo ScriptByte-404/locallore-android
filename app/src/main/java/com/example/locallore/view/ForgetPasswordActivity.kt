@@ -29,15 +29,25 @@ class ForgotPasswordActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { ForgotPasswordScreen(onBack = { finish() }) }
+        setContent {
+            val viewModel = remember { UserViewModel(UserRepoImpl()) }
+            ForgotPasswordScreen(
+                onBack = { finish() },
+                onSend = { email, result -> viewModel.forgetPassword(email, result) }
+            )
+        }
     }
 }
 
 @Composable
-fun ForgotPasswordScreen(onBack: () -> Unit = {}) {
+fun ForgotPasswordScreen(
+    onBack: () -> Unit = {},
+    onSend: (String, (Boolean, String) -> Unit) -> Unit = { _, _ -> }
+) {
 
     var email by remember { mutableStateOf("") }
     var error by remember { mutableStateOf("") }
+    var message by remember { mutableStateOf("") }
     val context = LocalContext.current
     val isPreview = LocalInspectionMode.current
     val viewModel = if (!isPreview) remember { UserViewModel(UserRepoImpl()) } else null
@@ -63,16 +73,11 @@ fun ForgotPasswordScreen(onBack: () -> Unit = {}) {
             )
             Button(
                 onClick = {
+                    message = ""
                     if (Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) {
                         error = ""
-                        if (viewModel != null) {
-                            viewModel.forgetPassword(email.trim()) { success, msg ->
-                                Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
-                                if (success) onBack()
-                            }
-                        } else {
-                            Toast.makeText(context, "Reset link sent (Preview)", Toast.LENGTH_SHORT).show()
-                            onBack()
+                        onSend(email.trim()) { success, msg ->
+                            if (success) message = msg else error = msg
                         }
                     } else {
                         error = "Enter a valid email"
