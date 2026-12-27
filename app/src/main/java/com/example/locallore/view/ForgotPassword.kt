@@ -1,3 +1,4 @@
+
 package com.example.locallore.view
 
 import android.util.Patterns
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Email
@@ -75,6 +77,28 @@ fun ForgotPasswordScreen(
     var statusMessage by remember { mutableStateOf<String?>(null) }
     var isStatusSuccess by remember { mutableStateOf(false) }
 
+    val submitReset: () -> Unit = {
+        if (!isSending) {
+            val trimmedEmail = email.trim()
+            statusMessage = null
+
+            if (trimmedEmail.isEmpty()) {
+                emailError = "Please enter your email address"
+            } else if (!Patterns.EMAIL_ADDRESS.matcher(trimmedEmail).matches()) {
+                emailError = "Please enter a valid email address"
+            } else {
+                emailError = null
+                isSending = true
+
+                userViewModel.forgetPassword(trimmedEmail) { success, message ->
+                    isSending = false
+                    isStatusSuccess = success
+                    statusMessage = message
+                }
+            }
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -129,6 +153,11 @@ fun ForgotPasswordScreen(
                 keyboardType = KeyboardType.Email,
                 imeAction = ImeAction.Done
             ),
+            keyboardActions = KeyboardActions(
+                onDone = {
+                    submitReset()
+                }
+            ),
             shape = RoundedCornerShape(12.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = ForgotDarkGreen,
@@ -143,25 +172,7 @@ fun ForgotPasswordScreen(
 
         Button(
             onClick = {
-                if (isSending) return@Button
-
-                val trimmedEmail = email.trim()
-                statusMessage = null
-
-                if (trimmedEmail.isEmpty()) {
-                    emailError = "Please enter your email address"
-                } else if (!Patterns.EMAIL_ADDRESS.matcher(trimmedEmail).matches()) {
-                    emailError = "Please enter a valid email address"
-                } else {
-                    emailError = null
-                    isSending = true
-
-                    userViewModel.forgetPassword(trimmedEmail) { success, message ->
-                        isSending = false
-                        isStatusSuccess = success
-                        statusMessage = message
-                    }
-                }
+                submitReset()
             },
             modifier = Modifier
                 .fillMaxWidth()
