@@ -132,6 +132,7 @@ fun ForgotPasswordScreen(
                 statusMessage = null
             },
             modifier = Modifier.fillMaxWidth(),
+            enabled = !isSending,
             singleLine = true,
             isError = emailError != null,
             label = { Text("Email address") },
@@ -148,7 +149,8 @@ fun ForgotPasswordScreen(
                             email = ""
                             emailError = null
                             statusMessage = null
-                        }
+                        },
+                        enabled = !isSending
                     ) {
                         Text("Clear")
                     }
