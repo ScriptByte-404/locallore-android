@@ -37,12 +37,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.tooling.preview.Preview
 import com.example.locallore.repo.UserRepoImpl
 import com.example.locallore.viewmodel.UserViewModel
 import com.example.locallore.view.theme.LocalLOreTheme
@@ -54,6 +56,7 @@ private val ForgotSuccessGreen = Color(0xFF247A45)
 private val ForgotErrorRed = Color(0xFFD32F2F)
 
 class ForgotPasswordActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -111,6 +114,7 @@ fun ForgotPasswordScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+
         Text(
             text = "Forgot Password?",
             color = ForgotDarkGreen,
@@ -202,13 +206,20 @@ fun ForgotPasswordScreen(
                 containerColor = ForgotDarkGreen
             )
         ) {
+
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
+
                 if (isSending) {
                     CircularProgressIndicator(
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier
+                            .size(18.dp)
+                            .semantics {
+                                contentDescription =
+                                    "Sending password reset link"
+                            },
                         color = Color.White,
                         strokeWidth = 2.dp
                     )
@@ -217,7 +228,11 @@ fun ForgotPasswordScreen(
                 }
 
                 Text(
-                    text = if (isSending) "Sending..." else "Send Reset Link",
+                    text = if (isSending) {
+                        "Sending..."
+                    } else {
+                        "Send Reset Link"
+                    },
                     color = Color.White,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
@@ -226,6 +241,7 @@ fun ForgotPasswordScreen(
         }
 
         statusMessage?.let { message ->
+
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
