@@ -166,9 +166,15 @@ class UserRepoImpl : UserRepo {
         auth.sendPasswordResetEmail(email)
             .addOnCompleteListener {
                 if (it.isSuccessful) {
-                    callback(true, "Reset link sent to $email")
+                    callback(
+                        true,
+                        "If an account exists for this email, a reset link has been sent."
+                    )
                 } else {
-                    callback(false, "${it.exception}")
+                    val errorCode =
+                        (it.exception as? com.google.firebase.auth.FirebaseAuthException)?.errorCode
+
+                    callback(false, passwordResetErrorMessage(errorCode))
                 }
             }
     }
