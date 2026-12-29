@@ -1,3 +1,4 @@
+
 package com.example.locallore.view
 
 import android.os.Bundle
@@ -21,8 +22,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,15 +32,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import com.example.locallore.R
 import com.example.locallore.view.theme.ForestGreen
-
 
 class StoryDetailsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,6 +57,7 @@ class StoryDetailsActivity : ComponentActivity() {
 fun StoryDetails() {
     var liked by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf(false) }
+    var showReportScreen by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Box(
@@ -189,6 +192,17 @@ fun StoryDetails() {
                     fontSize = 16.sp,
                     color = Color.DarkGray
                 )
+
+                TextButton(
+                    onClick = {
+                        showReportScreen = true
+                    }
+                ) {
+                    Text(
+                        text = "Report this story",
+                        color = ForestGreen
+                    )
+                }
             }
 
             HorizontalDivider(modifier = Modifier.fillMaxWidth())
@@ -209,7 +223,8 @@ fun StoryDetails() {
                     ) {
                         Icon(
                             painter = painterResource(
-                                id = if (liked) R.drawable.baseline_favorite_24 else R.drawable.baseline_favorite_border_24
+                                id = if (liked) R.drawable.baseline_favorite_24
+                                else R.drawable.baseline_favorite_border_24
                             ),
                             contentDescription = "Like",
                             tint = if (liked) Color.Red else Color.Black
@@ -242,15 +257,28 @@ fun StoryDetails() {
                         fontSize = 16.sp
                     )
                 }
-
             }
+        }
+    }
+
+    if (showReportScreen) {
+        Dialog(
+            onDismissRequest = {
+                showReportScreen = false
+            }
+        ) {
+            ReportContentScreen(
+                contentTitle = "Bhaktapur Durbar Square",
+                onBack = {
+                    showReportScreen = false
+                }
+            )
         }
     }
 }
 
-
 @Preview(showBackground = true)
 @Composable
 fun StoryDetailsPreview() {
-        StoryDetails()
+    StoryDetails()
 }
