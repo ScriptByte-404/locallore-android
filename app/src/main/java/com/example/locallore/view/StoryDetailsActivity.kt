@@ -43,6 +43,10 @@ import androidx.compose.ui.window.Dialog
 import com.example.locallore.R
 import com.example.locallore.view.theme.ForestGreen
 
+import com.example.locallore.model.ReportModel
+import com.example.locallore.repo.ReportRepoImpl
+
+
 class StoryDetailsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,6 +59,7 @@ class StoryDetailsActivity : ComponentActivity() {
 
 @Composable
 fun StoryDetails() {
+    val reportRepository = remember { ReportRepoImpl() }
     var liked by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf(false) }
     var showReportScreen by remember { mutableStateOf(false) }
@@ -271,6 +276,15 @@ fun StoryDetails() {
                 contentTitle = "Bhaktapur Durbar Square",
                 onBack = {
                     showReportScreen = false
+                },
+                onSubmitReport = { reason, details, callback ->
+                    val report = ReportModel(
+                        contentTitle = "Bhaktapur Durbar Square",
+                        reason = reason,
+                        details = details
+                    )
+
+                    reportRepository.submitReport(report, callback)
                 }
             )
         }

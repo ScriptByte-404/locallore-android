@@ -1,13 +1,14 @@
+
 package com.example.locallore.repo
 
 import com.example.locallore.model.ReportModel
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 
-class ReportRepoImpl : ReportRepo {
-
-    private val database = FirebaseDatabase.getInstance()
-    private val auth = FirebaseAuth.getInstance()
+class ReportRepoImpl(
+    private val database: FirebaseDatabase = FirebaseDatabase.getInstance(),
+    private val auth: FirebaseAuth = FirebaseAuth.getInstance()
+) : ReportRepo {
 
     override fun submitReport(
         report: ReportModel,
