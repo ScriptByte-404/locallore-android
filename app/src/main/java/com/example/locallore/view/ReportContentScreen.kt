@@ -39,7 +39,13 @@ import com.example.locallore.view.theme.WarmBeige
 fun ReportContentScreen(
     contentTitle: String = "Story",
     onBack: () -> Unit = {},
-    onSubmitReport: (String, String) -> Boolean = { _, _ -> false }
+    onSubmitReport: (
+        String,
+        String,
+        (Boolean, String) -> Unit
+    ) -> Unit = { _, _, callback ->
+        callback(false, "Report submission is not connected yet.")
+    }
 ) {
     val reportReasons = listOf(
         "Spam or misleading content",
@@ -55,6 +61,7 @@ fun ReportContentScreen(
     var errorMessage by remember { mutableStateOf("") }
     var statusMessage by remember { mutableStateOf("") }
     var isSubmitted by remember { mutableStateOf(false) }
+    var isSubmitting by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -114,7 +121,7 @@ fun ReportContentScreen(
                         },
                         shape = RoundedCornerShape(10.dp)
                     )
-                    .clickable(enabled = !isSubmitted) {
+                    .clickable(enabled = !isSubmitted && !isSubmitting) {
                         selectedReason = reason
                         errorMessage = ""
                         statusMessage = ""
@@ -124,7 +131,7 @@ fun ReportContentScreen(
             ) {
                 RadioButton(
                     selected = selectedReason == reason,
-                    enabled = !isSubmitted,
+                    enabled = !isSubmitted && !isSubmitting,
                     onClick = {
                         selectedReason = reason
                         errorMessage = ""
@@ -151,7 +158,7 @@ fun ReportContentScreen(
         OutlinedTextField(
             value = details,
             onValueChange = {
-                if (!isSubmitted && it.length <= 500) {
+                if (!isSubmitted && !isSubmitting && it.length <= 500) {
                     details = it
                     statusMessage = ""
                 }
@@ -165,7 +172,7 @@ fun ReportContentScreen(
             minLines = 3,
             maxLines = 5,
             shape = RoundedCornerShape(12.dp),
-            readOnly = isSubmitted
+            readOnly = isSubmitted || isSubmitting
         )
 
         Text(
@@ -198,26 +205,27 @@ fun ReportContentScreen(
         }
 
         Button(
-            enabled = !isSubmitted,
+            enabled = !isSubmitted && !isSubmitting,
             onClick = {
                 if (selectedReason.isBlank()) {
                     errorMessage = "Please select a reason before submitting."
                     statusMessage = ""
                 } else {
                     errorMessage = ""
+                    statusMessage = ""
+                    isSubmitting = true
 
-                    val submitted = onSubmitReport(
+                    onSubmitReport(
                         selectedReason,
                         details.trim()
-                    )
+                    ) { success, message ->
 
-                    if (submitted) {
-                        isSubmitted = true
-                        statusMessage =
-                            "Your report has been submitted successfully."
-                    } else {
-                        statusMessage =
-                            "Your form is valid, but report submission is not connected yet."
+                        isSubmitting = false
+                        statusMessage = message
+
+                        if (success) {
+                            isSubmitted = true
+                        }
                     }
                 }
             },
@@ -227,7 +235,11 @@ fun ReportContentScreen(
             shape = RoundedCornerShape(12.dp)
         ) {
             Text(
-                text = if (isSubmitted) "Report Submitted" else "Submit Report",
+                text = when {
+                    isSubmitted -> "Report Submitted"
+                    isSubmitting -> "Submitting..."
+                    else -> "Submit Report"
+                },
                 fontSize = 16.sp
             )
         }
